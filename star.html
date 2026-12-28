@@ -28,7 +28,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
   .st-hero { display: block; padding: 0; width: var(--W); max-width: none; margin: 30px auto 0; height: calc(66.94 * var(--uL)); aspect-ratio: auto; --off: calc(66.94 * var(--uL) - 52.78 * var(--u) + 3.4 * var(--u)); }
   .st-word { position: absolute; left: 3.4%; top: calc(var(--off) + 13.4 * var(--u)); line-height: 1.21; font-size: calc(16 * var(--u)); }
   .st-hero .st-rocket { top: calc(var(--off) + 2.4 * var(--u)); line-height: 0; }
-  .st-hero .st-rocket .st-ph-logo { width: auto; height: calc(28.6 * var(--u)); }
+  .st-hero .st-rocket .st-alien { display: block; width: auto; height: calc(28.6 * var(--u)); aspect-ratio: 728 / 768; }
   .st-desc { position: absolute; left: 3.4%; top: calc(var(--off) + 33 * var(--u)); width: min(calc(56 * var(--uL)), calc(var(--W) * 0.932 - 50 * var(--uL))); max-width: none; }
   .st-phones { position: absolute; inset: 0; display: block; pointer-events: none; }
   .st-ph { position: absolute; width: calc(17.6 * var(--u)); }
@@ -37,6 +37,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 }
 .st-desc .st-name { font: 400 clamp(14px, 1.15vw, 18px)/1 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
 .st-rocket { margin: 0; line-height: 0; text-shadow: none; }
+.st-rocket img.st-alien { filter: none; }
 .st-rocket img { display: block; width: min(60vw, 280px); height: auto; filter: drop-shadow(0 0 1px rgba(17, 24, 39, .28)) drop-shadow(0 14px 26px rgba(17, 24, 39, .16)); }
 .st-ph-logo { display: block; width: min(60vw, 280px); aspect-ratio: 913 / 1000; background: #e5e7eb; border-radius: 6px; }
 /* Designer / Role row, same as Lane */
@@ -201,7 +202,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 <a class="lane-back" href="index.html#work" aria-label="Back to portfolio"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H3M9 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <main id="star">
   <section class="st-hero" aria-labelledby="st-title">
-    <h1 class="st-word st-rocket" id="st-title" data-reveal><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Star: UX case study</span><span class="st-ph-logo" aria-hidden="true"></span></h1>
+    <h1 class="st-word st-rocket" id="st-title" data-reveal><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Star: UX case study</span><img class="st-alien" src="img/star-alien.svg" alt="" aria-hidden="true"></h1>
     <p class="st-desc" data-reveal style="--d:.1s"><span class="st-name">Star</span> reimagines space exploration by combining education and adventure, encouraging players to travel across the solar system while learning through immersive gameplay.</p>
     <div class="st-phones">
       <div class="st-ph" data-reveal style="--d:.2s"><div class="st-scr st-img-login" role="img" aria-label="Star title screen with a Play button"></div></div>
