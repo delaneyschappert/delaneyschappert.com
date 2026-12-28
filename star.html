@@ -193,6 +193,8 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 .js-reveal [data-reveal] { opacity: 0; }
 .js-reveal [data-reveal].in { animation: revealUp .8s cubic-bezier(.22,.8,.3,1) both; animation-delay: var(--d, 0s); }
 @media (prefers-reduced-motion: reduce) { .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; } }
+
+#star .prob-tag { margin: 0 0 6px; font: 400 clamp(12px, 0.95vw, 15px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; color: #8a9099; }
 </style>
 </head>
 <body>
@@ -223,10 +225,10 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
         <div>
           <h2>Problems</h2>
           <ul>
-            <li><a class="prob-title" href="#st-aud-title" data-go=".st-aud">Learning feels passive</a>: Many planet learning tools rely on reading and memorization instead of hands-on exploration, making it hard to keep younger audiences interested over time.</li>
-            <li><a class="prob-title" href="#st-bite" data-go=".st-gp-puff-text">Information overload</a>: Scientific facts can feel overwhelming without interactive ways to discover and apply them.</li>
-            <li><a class="prob-title" href="#st-shop-title" data-go=".st-shop">Nothing to work toward</a>: Kids love earning rewards and making things their own, but most learning tools offer no way to collect, unlock, or customize anything, so there’s little reason to keep coming back.</li>
-            <li><span class="prob-title">Built for every screen</span>: Kids play on whatever device is nearby, from a parent’s phone to a family tablet, so the game needs a responsive layout that stays easy to read and tap on any screen size.</li>
+            <li><a class="prob-title" href="#st-aud-title" data-go=".st-aud">Learning Feels Passive</a>: Many planet learning tools rely on reading and memorization instead of hands-on exploration, making it hard to keep younger audiences interested over time.</li>
+            <li><a class="prob-title" href="#st-bite" data-go=".st-gp-puff-text">Information Overload</a>: Scientific facts can feel overwhelming without interactive ways to discover and apply them.</li>
+            <li><a class="prob-title" href="#st-shop-title" data-go=".st-shop">Nothing to Work Toward</a>: Kids love earning rewards and making things their own, but most learning tools offer no way to collect, unlock, or customize anything, so there’s little reason to keep coming back.</li>
+            <li><span class="prob-title">Built for Every Screen</span>: Kids play on whatever device is nearby, from a parent’s phone to a family tablet, so the game needs a responsive layout that stays easy to read and tap on any screen size.</li>
           </ul>
         </div>
       </div>
@@ -255,6 +257,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
   <section class="st-aud" aria-labelledby="st-aud-title">
     <div class="st-aud-in">
       <div data-reveal style="--d:.12s">
+        <p class="prob-tag">Learning Feels Passive</p>
         <h2 id="st-aud-title">Built for Little Astronauts</h2>
         <h3>Elementary School Kids (Grades K–5)</h3>
         <p>Star’s target audience is elementary school kids: young explorers, around ages 5 to 11, who are curious about space and learn best by doing. Many are still building their reading skills and often play on a parent’s phone or a family tablet, so Star uses big, easy-to-tap buttons, short bits of text, bright visuals, and quick rewards to keep them engaged.</p>
@@ -276,6 +279,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
         <div class="st-shot" data-reveal style="--d:.2s"><div class="st-scr st-img-quests" role="img" aria-label="Star quests screen for Mars: repair the rover, restore research, find 3 dust puffs"></div></div>
       </div>
       <div class="st-gp-puff-text" data-reveal>
+        <p class="prob-tag">Information Overload</p>
         <h2 id="st-bite">Bite-Sized Discoveries: One Fact at a Time</h2>
         <p>Instead of hitting kids with a wall of science, Star hands out facts one at a time. Every planet has its own collectible inspired by what makes that planet unique, like Dust Puffs on Mars, where giant dust storms sweep across the surface. Each one hides a single, short fact about that planet, and it only appears when kids find and tap it.</p>
         <p>Because every fact is earned through play, it feels like a reward instead of a lesson. Collected facts are saved in the Museum, so kids can revisit what they’ve discovered whenever they want.</p>
@@ -301,6 +305,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
     <div class="st-shop-in">
       <div class="st-shop-phone" data-reveal><div class="st-scr st-img-shop" role="img" aria-label="Star pet shop screen showing Poko, a pink Star Puff, with Back, Buy and Next buttons"></div></div>
       <div data-reveal style="--d:.12s">
+        <p class="prob-tag">Nothing to Work Toward</p>
         <h2 id="st-shop-title">Earn It, Own It: Rewards Worth Coming Back For</h2>
         <p>Every quest and collectible gives players something to work toward. Coins earned on each planet can be spent in the Galaxy Market, where kids unlock pets like Poko the Star Puff, each with its own home planet, species, and special power.</p>
         <p>Kids can also pick up new gear to customize their character, making the game feel like their own. With always something new to unlock, there’s a reason to launch another mission and keep learning.</p>
