@@ -486,7 +486,12 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  els.forEach(function (el) { io.observe(el); });
+  els.forEach(function (el) {
+    // anything already on screen when the page opens shows right away
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+    else io.observe(el);
+  });
 })();
 </script>
 <script>

@@ -360,8 +360,8 @@ header.nav, #lane .cs-back, #lane .cs-tabs { display: none !important; }
 /* First frame + Designer / Role row both fit on screen when the page opens.
    The frame keeps its original proportions and just scales down on shorter screens. */
 @media (min-width: 961px) {
-  #lane .cs-hero { width: min(100%, calc((100vh - 175px) * 1440 / 964)); margin-inline: auto; }
-  #lane .lane-by-sec { width: min(100%, calc((100vh - 175px) * 1440 / 964)); margin-inline: auto; padding-left: 0; padding-right: 0; }
+  #lane .cs-hero { width: min(100%, calc((100vh - 240px) * 1440 / 964)); margin-inline: auto; }
+  #lane .lane-by-sec { width: min(100%, calc((100vh - 240px) * 1440 / 964)); margin-inline: auto; padding-left: 0; padding-right: 0; }
   #lane .lane-by-sec .lane-hero-by { margin: 0 1.4% 0 3.33%; }
   /* UX Case Study, logo and description moved up a little */
   #lane .cs-hero .hero-logo { top: 10.4cqw; }
@@ -378,9 +378,9 @@ header.nav, #lane .cs-back, #lane .cs-tabs { display: none !important; }
    phones are sized from the screen height so the Designer / Role row still shows on open.
    --u is one "original frame unit"; the extra width goes into the space between the groups. */
 @media (min-width: 961px) {
-  #lane .cs-hero, #lane .lane-by-sec { width: min(100%, calc((100vh - 175px) * 1.95)); }
+  #lane .cs-hero, #lane .lane-by-sec { width: min(100%, calc((100vh - 240px) * 1.95)); }
   #lane .cs-hero { aspect-ratio: auto; height: calc(var(--u) * 66.94); }
-  #lane .cs-hero, #lane .cs-hero > *, #lane .cs-hero .hp { --u: min(1cqw, calc((100vh - 175px) / 66.94)); }
+  #lane .cs-hero, #lane .cs-hero > *, #lane .cs-hero .hp { --u: min(1cqw, calc((100vh - 240px) / 66.94)); }
   #lane .cs-hero .hero-logo { left: 3.4%; top: calc(var(--u) * 10.4); width: calc(var(--u) * 29.87); }
   #lane .cs-hero .hero-desc { left: 3.4%; top: calc(var(--u) * 50.3); width: calc(var(--u) * 41.9); }
   #lane .cs-hero .hp { width: calc(var(--u) * 22.2); }
@@ -400,5 +400,5 @@ header.nav, #lane .cs-back, #lane .cs-tabs { display: none !important; }
 }
 @media (min-width: 961px) {
   /* Logo group and phones pulled closer together */
-  #lane .cs-hero, #lane .lane-by-sec { width: min(100%, calc((100vh - 175px) * 1.72)); }
+  #lane .cs-hero, #lane .lane-by-sec { width: min(100%, calc((100vh - 240px) * 1.72)); }
 }
