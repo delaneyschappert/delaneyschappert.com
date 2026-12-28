@@ -86,6 +86,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 #shelf .sl.on{transform:scale(1.1);z-index:10}
 .sl.on .r{transform:translateY(-170px) scale(1.06)}
 .sl.on .info{opacity:1;transform:none}
+#sleeves{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:720px 500px;transform:scale(1.22)}
 #dim{position:absolute;inset:-4000px;background:rgba(20,16,12,.6);opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:5}
 #shelf.any #dim{opacity:1}
 </style>
@@ -95,8 +96,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
     <div style="font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#5E5A54">Side A · 3 tracks</div>
     <h2 class="disp" style="margin:0;font-size:56px;letter-spacing:-2px">Case studies</h2>
   </div>
-  <div id="dim" aria-hidden="true"></div>
-  <div id="sleeves"></div>
+  <div id="sleeves"><div id="dim" aria-hidden="true"></div><div id="sleeve-row"></div></div>
 </div>
 </section>
 
@@ -236,9 +236,9 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
     // { slug: 'audio-match', title: 'Audio Match', genre: 'APP', sleeve: '#1B1B1B', label: '#7BC47F', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' }  (hidden for now)
   ];
   const shelf = document.getElementById('shelf');
-  document.getElementById('sleeves').innerHTML = data.map((d, i) => {
+  document.getElementById('sleeve-row').innerHTML = data.map((d, i) => {
     const n = '0' + (i + 1);
-    return `<a class="sl" href="#${d.slug}" style="left:${110 + i * 330}px">
+    return `<a class="sl" href="#${d.slug}" style="left:${720 - (data.length * 260 + (data.length - 1) * 70) / 2 + i * 330}px">
       <div class="r grooves sm" aria-hidden="true"><div class="spin">
         <div style="position:absolute;left:78px;top:78px;width:84px;height:84px;border-radius:50%;background:${d.label}">
           <div style="position:absolute;top:13px;left:0;right:0;text-align:center;font:700 9px 'DM Sans',sans-serif;letter-spacing:2px;color:#1F1F1F">${n}</div>
