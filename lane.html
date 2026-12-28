@@ -193,7 +193,7 @@ header.nav, #lane .cs-back, #lane .cs-tabs{display:none !important}
 /* Add to Agenda (left screen): a tap on "Select Type" opens the dropdown, then it closes and loops */
 .dd-phone { position: relative; }
 .dd-anim { position: absolute; inset: 0; pointer-events: none; -webkit-mask: var(--img) center / 100% 100% no-repeat; mask: var(--img) center / 100% 100% no-repeat; }
-.as-phone .dd-menu { position: absolute; left: 7.463%; top: 41.648%; width: 46.77%; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.16)); height: auto; -webkit-mask: none; mask: none; opacity: 0; transform-origin: 12% 0%; will-change: transform, opacity; }
+.as-phone .dd-menu { position: absolute; left: 7.463%; top: 41.648%; width: 46.77%; filter: drop-shadow(0 calc(var(--ddk, .68) * 4px) calc(var(--ddk, .68) * 4px) rgba(0, 0, 0, 0.25)); height: auto; -webkit-mask: none; mask: none; opacity: 0; transform-origin: 12% 0%; will-change: transform, opacity; }
 .dd-finger { position: absolute; left: 23.63%; top: 38.56%; width: 9.5%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(17, 24, 39, 0.22); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); box-sizing: border-box; opacity: 0; }
 .dd-finger::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(0, 89, 46, 0.55); opacity: 0; }
 .dd-phone.playing .dd-menu { animation: ddMenu 5s linear infinite; }
@@ -266,6 +266,10 @@ header.nav, #lane .cs-back, #lane .cs-tabs{display:none !important}
 #lane .comp-block .ch, #lane .comp-block .cc ul { font-size: clamp(12px, 0.9vw, 15px); line-height: 1.5; }
 #lane .comp-block .comp-scroll { margin-top: clamp(14px, 1.6cqw, 24px); }
 @media (max-width: 700px) { .comp-block { width: 90cqw; } }
+#lane .comp-block .comp { grid-template-columns: clamp(76px, 6.6cqw, 100px) repeat(4, minmax(0, 1fr)); }
+#lane .comp-block .clogo { display: flex; flex-direction: column; align-items: center; }
+#lane .comp-block .clogo .logo { width: clamp(48px, 4.2cqw, 64px); }
+#lane .comp-block .clogo-name { display: block; width: 100%; margin-top: 6px; text-align: center; font: 300 clamp(10px, 0.75vw, 13px)/1.25 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: balance; }
 /* Lane AI screen below the Home + Profile pair, with text on the right (answers "So Many Questions!") */
 .ai-row { display: grid; grid-template-columns: min(23cqw, 380px) minmax(0, 1fr); gap: 2.4cqw; align-items: center; width: 86cqw; max-width: 1500px; margin: clamp(40px, 5.5cqw, 88px) auto 0; }
 .ai-row .ss-text { max-width: 560px; }
@@ -318,6 +322,20 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
 
 #lane .cs-list a.prob-title { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .2s ease, text-decoration-thickness .2s ease; }
 #lane .cs-list a.prob-title:hover, #lane .cs-list a.prob-title:focus-visible { text-decoration-color: #00592e; text-decoration-thickness: 2.5px; outline: none; }
+
+/* small Lane AI button above "Your Pocket Coach" */
+.ai-badge { position: relative; display: block; width: 54px; height: 54px; margin: 0 0 16px; border-radius: 50%; background: linear-gradient(145deg, rgba(196, 202, 212, 0.62), rgba(226, 229, 235, 0.46)); box-shadow: rgba(255, 255, 255, 0.6) 0px 0px 0px 1px inset, rgba(150, 190, 255, 0.3) -6px 4px 20px, rgba(255, 185, 120, 0.36) 8px -2px 22px, rgba(0, 0, 0, 0.06) 0px 8px 18px; }
+.ai-badge svg { position: absolute; left: 29%; top: 29%; width: 43%; height: auto; display: block; filter: drop-shadow(rgba(0, 0, 0, 0.12) 0px 1px 2px); }
+.ai-arrow { z-index: 6; }
+
+/* time picker pops up on the filled Add to Agenda screen, timed like the Select Type dropdown */
+.tp-phone { position: relative; }
+.tp-anim { position: absolute; inset: 0; pointer-events: none; -webkit-mask: var(--img) center / 100% 100% no-repeat; mask: var(--img) center / 100% 100% no-repeat; }
+.as-phone .tp-menu { position: absolute; left: 33.582%; top: 75.801%; width: 39.801%; height: auto; -webkit-mask: none; mask: none; opacity: 0; transform-origin: 37% 0%; will-change: transform, opacity; }
+.tp-phone.playing .tp-menu { animation: ddMenu 5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tp-phone.playing .tp-menu { animation: none; } }
+
+#lane .prob-tag { margin: 0 0 6px; font: 400 clamp(12px, 0.95vw, 15px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; color: #8a9099; }
 </style>
 </head>
 <body>
@@ -360,8 +378,8 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
             <div class="cp-item cp-left">
           <h2 class="cs-title green" data-orig="Problems">Problems</h2>
           <ul class="cs-body cs-list">
-            <li><a class="prob-title" href="#agenda" data-go=".plus-close">Scattered information</a>: Workouts, meal plans, schedules, recovery, and team stats were spread across multiple apps, texts, emails, and calendars, with no single place to check how the team is doing.</li>
-            <li><a class="prob-title" href="#full-picture" data-go=".scrolled-screens .ss-intro">Limited progress tracking</a>: Many fitness apps focus only on workouts or nutrition instead of the full athletic experience.</li>
+            <li><a class="prob-title" href="#agenda" data-go=".plus-close">Scattered Information</a>: Workouts, meal plans, schedules, recovery, and team stats were spread across multiple apps, texts, emails, and calendars, with no single place to check how the team is doing.</li>
+            <li><a class="prob-title" href="#full-picture" data-go=".scrolled-screens .ss-intro">Limited Progress Tracking</a>: Many fitness apps focus only on workouts or nutrition instead of the full athletic experience.</li>
             <li><a class="prob-title" href="#lane-ai" data-go=".ai-row">So Many Questions!</a>: Questions pop up all day long for athletes, like how much protein to eat after a lift, what to have before a game, or how to recover from a long week, so they end up searching online or waiting on a coach or trainer to text back.</li>
           </ul>
             </div>
@@ -406,6 +424,7 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
           </div>
           <svg class="pc-arrow" aria-hidden="true"><path class="pc-arrow-line" fill="none"/><path class="pc-arrow-head" fill="none"/></svg>
           <div class="pc-text">
+            <p class="prob-tag">Scattered Information</p>
             <h2 class="cs-title" id="agenda">Calling the Play: Adding to the Agenda</h2>
             <p class="cs-body">One tap on the plus button and anything can go on the calendar. Players can drop in their own plans, like a study session, a meal prep night, or an extra recovery block, so their whole day lives in one place.</p>
             <p class="cs-body">Coaches use the same button to add team events like practices, lifts, film sessions, and game times. Those land on every player’s agenda at once, so when the schedule changes, the whole roster sees it right away without a group text.</p>
@@ -416,17 +435,18 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
         <div class="as-row">
           <div class="asset-schedule as-phone dd-phone"><img src="img/lane-add-empty.webp?v=2" alt="Lane Add to Agenda screen, empty: Select Type, Add Event, Location, Description, and a date and time" width="804" height="1748" loading="lazy"><div class="dd-anim" aria-hidden="true"><img class="dd-menu" src="img/lane-add-dropdown.webp?v=2" alt="" width="376" height="638"></div></div>
           <svg class="as-arrow" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h58M52 2l8 6-8 6" fill="none" stroke="#00592e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="asset-schedule as-phone"><img src="img/lane-add-filled.webp?v=2" alt="Lane Add to Agenda screen, filled in: Strength, Lift, Kneller, Team lift - Upper-body, Aug 15 2026 at 01:00" width="804" height="1748" loading="lazy"></div>
+          <div class="asset-schedule as-phone tp-phone"><img src="img/lane-add-filled.webp?v=2" alt="Lane Add to Agenda screen, filled in: Strength, Lift, Kneller, Team lift - Upper-body, Aug 15 2026 at 01:00" width="804" height="1748" loading="lazy"><div class="tp-anim" aria-hidden="true"><img class="tp-menu" src="img/lane-time-picker.webp" alt="" width="320" height="235" loading="lazy"></div></div>
         </div>
       </section>
       <section class="cs-sec scrolled-screens" aria-label="Home and Profile screens, scrolled down">
         <div class="ss-intro">
+          <p class="prob-tag">Limited Progress Tracking</p>
           <h2 class="cs-title" id="full-picture">The Full Picture: Tracking More Than Workouts</h2>
-          <p class="cs-body">Most fitness apps only track one piece of an athlete’s life, like workouts or meals. Lane brings it all together. Training, nutrition, recovery, and game-day stats live in the same app, so athletes can see how a week of lifts, practices, meals, and rest adds up and how it shows up on the field.</p>
+          <p class="cs-body">Before designing, I looked closely at apps athletes already use, like Strava, MyFitnessPal, and Nike Training Club, to see what each one was missing and which ideas were worth building on in Lane. Most fitness apps only track one piece of an athlete’s life, like workouts or meals. Lane brings it all together. Training, nutrition, recovery, and game-day stats live in the same app, so athletes can see how a week of lifts, practices, meals, and rest adds up and how it shows up on the field.</p>
         </div>
         <div class="comp-block">
           <h2 class="cs-title">Scouting the Competition</h2>
-          <div class="comp-scroll"><div class="comp"><div class="ch">App</div><div class="ch">Strengths</div><div class="ch">Weaknesses</div><div class="ch">UI/UX</div><div class="ch">Opportunities</div><div class="clogo"><div class="shot logo asset-logo1" role="img" aria-label="Strava logo" data-alt="Strava logo"></div></div><div class="cc"><ul><li>Strong community features and social motivation</li><li>Detailed activity tracking for running, cycling, and training</li><li>Performance insights and progress tracking</li></ul></div><div class="cc"><ul><li>Primarily focused on individual activities rather than full athlete development</li><li>Limited nutrition and schedule management features</li><li>Many advanced features require a subscription</li></ul></div><div class="cc"><ul><li>Clean interface with strong visual data displays</li><li>Easy activity logging and progress viewing</li><li>Can feel overwhelming due to the amount of performance data presented</li></ul></div><div class="cc"><ul><li>Could expand into a more complete athlete management platform by integrating nutrition, recovery, and team scheduling</li></ul></div><div class="clogo"><div class="shot logo asset-logo2" role="img" aria-label="MyFitnessPal logo" data-alt="MyFitnessPal logo"></div></div><div class="cc"><ul><li>Large food database</li><li>Simple calorie and nutrition tracking</li><li>Integrates with other fitness devices and apps</li></ul></div><div class="cc"><ul><li>Focuses heavily on calories rather than athletic performance</li><li>Limited workout planning and team features</li><li>Can feel time consuming to maintain daily</li></ul></div><div class="cc"><ul><li>Familiar and accessible layout</li><li>Strong search functionality for food tracking</li><li>Dashboard can feel cluttered with information</li></ul></div><div class="cc"><ul><li>Opportunity to create nutrition tracking designed specifically around athlete goals, training days, and performance needs</li></ul></div><div class="clogo"><div class="shot logo asset-logo3" role="img" aria-label="Nike Training Club logo" data-alt="Nike Training Club logo"></div></div><div class="cc"><ul><li>High-quality guided workouts</li><li>Professional training programs and videos</li><li>Strong brand recognition and visual design</li></ul></div><div class="cc"><ul><li>Designed for general fitness users rather than competitive athletes</li><li>Limited team communication and scheduling features</li><li>Less focus on tracking long term athletic progress</li></ul></div><div class="cc"><ul><li>Modern, visually engaging interface</li><li>Easy workout discovery and navigation</li><li>Strong use of imagery and motivation</li></ul></div><div class="cc"><ul><li>Could better serve athletes by adding personalized training plans, team features, and performance analytics</li></ul></div><div class="clogo"><div class="shot logo asset-logo4" role="img" aria-label="Team management app logo" data-alt="Team management app logo"></div></div><div class="cc"><ul><li>Built specifically for athletes and coaches</li><li>Allows coaches to create workouts and monitor athlete progress</li><li>Strong team management tools</li></ul></div><div class="cc"><ul><li>Less focused on nutrition and overall wellness</li><li>Interface can feel more functional than engaging</li><li>Primarily centered around strength training</li></ul></div><div class="cc"><ul><li>Organized around workout assignments and team management</li><li>Effective for coaches but less personalized for athletes</li><li>Data heavy experience</li></ul></div><div class="cc"><ul><li>Opportunity to combine coach management tools with athlete wellness tracking, nutrition, and scheduling in one platform</li></ul></div></div></div>
+          <div class="comp-scroll"><div class="comp"><div class="ch">App</div><div class="ch">Strengths</div><div class="ch">Weaknesses</div><div class="ch">UI/UX</div><div class="ch">Opportunities</div><div class="clogo"><div class="shot logo asset-logo1" role="img" aria-label="Strava logo" data-alt="Strava logo"></div><span class="clogo-name">Strava</span></div><div class="cc"><ul><li>Strong community features and social motivation</li><li>Detailed activity tracking for running, cycling, and training</li><li>Performance insights and progress tracking</li></ul></div><div class="cc"><ul><li>Primarily focused on individual activities rather than full athlete development</li><li>Limited nutrition and schedule management features</li><li>Many advanced features require a subscription</li></ul></div><div class="cc"><ul><li>Clean interface with strong visual data displays</li><li>Easy activity logging and progress viewing</li><li>Can feel overwhelming due to the amount of performance data presented</li></ul></div><div class="cc"><ul><li>Could expand into a more complete athlete management platform by integrating nutrition, recovery, and team scheduling</li></ul></div><div class="clogo"><div class="shot logo asset-logo2" role="img" aria-label="MyFitnessPal logo" data-alt="MyFitnessPal logo"></div><span class="clogo-name">MyFitnessPal</span></div><div class="cc"><ul><li>Large food database</li><li>Simple calorie and nutrition tracking</li><li>Integrates with other fitness devices and apps</li></ul></div><div class="cc"><ul><li>Focuses heavily on calories rather than athletic performance</li><li>Limited workout planning and team features</li><li>Can feel time consuming to maintain daily</li></ul></div><div class="cc"><ul><li>Familiar and accessible layout</li><li>Strong search functionality for food tracking</li><li>Dashboard can feel cluttered with information</li></ul></div><div class="cc"><ul><li>Opportunity to create nutrition tracking designed specifically around athlete goals, training days, and performance needs</li></ul></div><div class="clogo"><div class="shot logo asset-logo3" role="img" aria-label="Nike Training Club logo" data-alt="Nike Training Club logo"></div><span class="clogo-name">Nike Training Club</span></div><div class="cc"><ul><li>High-quality guided workouts</li><li>Professional training programs and videos</li><li>Strong brand recognition and visual design</li></ul></div><div class="cc"><ul><li>Designed for general fitness users rather than competitive athletes</li><li>Limited team communication and scheduling features</li><li>Less focus on tracking long term athletic progress</li></ul></div><div class="cc"><ul><li>Modern, visually engaging interface</li><li>Easy workout discovery and navigation</li><li>Strong use of imagery and motivation</li></ul></div><div class="cc"><ul><li>Could better serve athletes by adding personalized training plans, team features, and performance analytics</li></ul></div><div class="clogo"><div class="shot logo asset-logo4" role="img" aria-label="Team management app logo" data-alt="Team management app logo"></div><span class="clogo-name">Team management app</span></div><div class="cc"><ul><li>Built specifically for athletes and coaches</li><li>Allows coaches to create workouts and monitor athlete progress</li><li>Strong team management tools</li></ul></div><div class="cc"><ul><li>Less focused on nutrition and overall wellness</li><li>Interface can feel more functional than engaging</li><li>Primarily centered around strength training</li></ul></div><div class="cc"><ul><li>Organized around workout assignments and team management</li><li>Effective for coaches but less personalized for athletes</li><li>Data heavy experience</li></ul></div><div class="cc"><ul><li>Opportunity to combine coach management tools with athlete wellness tracking, nutrition, and scheduling in one platform</li></ul></div></div></div>
         </div>
         <div class="ss-list">
           <div class="ss-item">
@@ -448,6 +468,7 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
         <div class="ai-row">
           <div class="ai-slot"><div class="asset-schedule as-phone ai-phone" role="img" aria-label="Lane AI chat screen: an athlete asks how much protein they need to build muscle and Lane AI answers with amounts, food ideas, and timing tips"><img src="img/ai/base.webp?v=2" alt="" width="804" height="1748" loading="lazy"><div class="ai-stage" aria-hidden="true"><div class="ai-col"><img class="ai-bubble" src="img/ai/bubble.webp" alt="" width="582" height="112"><div class="ai-label"><img class="ai-licon" src="img/ai/label-icon.webp" alt="" width="35" height="37"><img class="ai-ltext" src="img/ai/label-text.webp" alt="" width="94" height="37"></div><i class="ai-ln" style="--y:1082;--w:631;--o:0"></i><i class="ai-ln" style="--y:1118;--w:583;--o:36"></i><i class="ai-ln" style="--y:1154;--w:560;--o:72"></i><i class="ai-ln ai-pe" style="--y:1191;--w:89;--o:109"></i><i class="ai-ln" style="--y:1238;--w:558;--o:156"></i><i class="ai-ln" style="--y:1274;--w:599;--o:192"></i><i class="ai-ln" style="--y:1310;--w:599;--o:228"></i><i class="ai-ln ai-pe" style="--y:1346;--w:475;--o:264"></i><i class="ai-ln" style="--y:1394;--w:635;--o:312"></i><i class="ai-ln" style="--y:1430;--w:579;--o:348"></i><img class="ai-icons" src="img/ai/icons.webp" alt="" width="156" height="39"></div><img class="ai-ph" src="img/ai/placeholder.webp?v=2" alt="" width="200" height="48"></div></div></div>
           <div class="ss-text">
+            <p class="prob-tag">So Many Questions!</p>
             <h2 class="cs-title" id="lane-ai">Your Pocket Coach: Lane AI</h2>
             <p class="cs-body">For all those everyday questions, Lane AI is built right into the app. Athletes can ask things like how much protein they need to build muscle and get a clear, practical answer in seconds, with food ideas and timing tips, instead of searching online or waiting on a coach to text back.</p>
           </div>
@@ -728,7 +749,7 @@ main a.cs-home:hover, #lane .cs-home:hover { text-decoration-color: currentColor
     if (!S.width || !A.height) return;
     // straight down: from just under the AI button to just above the Lane AI screen
     var H = sec.querySelector('.ss-slot[data-src="home"] .phone').getBoundingClientRect();
-    var x = B.left - S.left + B.width / 2, y1 = B.bottom - S.top, y2 = A.top - S.top - 4;
+    var x = B.left - S.left + B.width / 2, y1 = B.bottom - S.top - 0.5, y2 = A.top - S.top - 4;
     line.setAttribute('d', 'M' + x + ' ' + y1 + ' L' + x + ' ' + y2);
     var L = 9;
     head.setAttribute('d', 'M' + (x - L * 0.75) + ' ' + (y2 - L) + ' L' + x + ' ' + y2 + ' L' + (x + L * 0.75) + ' ' + (y2 - L));
@@ -810,6 +831,23 @@ document.querySelectorAll('a.prob-title[data-go]').forEach(function (a) {
     t.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
   });
 });
+</script>
+
+<script>
+(function () {
+  var el = document.querySelector('.tp-phone'); if (!el) return;
+  if (!('IntersectionObserver' in window)) { el.classList.add('playing'); return; }
+  new IntersectionObserver(function (es) { es.forEach(function (e) { el.classList.toggle('playing', e.isIntersecting); }); }, { threshold: 0.3 }).observe(el);
+})();
+</script>
+
+<script>
+(function () {
+  // scale the dropdown shadow with the phone (Figma frame is 402px wide)
+  var ph = document.querySelector('.dd-phone'); if (!ph) return;
+  function fit() { ph.style.setProperty('--ddk', (ph.getBoundingClientRect().width / 402).toFixed(3)); }
+  fit(); addEventListener('resize', fit);
+})();
 </script>
 </body>
 </html>

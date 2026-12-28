@@ -19,7 +19,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{background:#E0533F}50%{background:#7A2E26}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sl .cv.has-art{overflow:hidden}.sl .cv-art{position:absolute;left:9%;top:7%;width:82%;height:82%;object-fit:contain;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}.sl .cv.has-art>div{position:relative;z-index:1}.sl .cv.has-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,#2F5D46 18%,rgba(47,93,70,.85) 45%,rgba(47,93,70,0));z-index:0}
+.sl .cv.has-art{overflow:hidden}.sl .cv-art{position:absolute;left:9%;top:7%;width:82%;height:82%;object-fit:contain;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}.sl .cv.has-art>div{position:relative;z-index:1}.sl .cv.has-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,var(--sl,#2F5D46) 18%,color-mix(in srgb,var(--sl,#2F5D46) 85%,transparent) 45%,color-mix(in srgb,var(--sl,#2F5D46) 0%,transparent));z-index:0}
 </style>
 <style>
 /* Scroll animation: things rise up a little and fade in as they come into view */
@@ -92,7 +92,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 <section class="wrap" id="work" data-h="900" style="background:#F4EEE6">
 <div class="stage" id="shelf" style="height:900px;color:#1F1F1F">
   <div style="position:absolute;left:80px;top:72px;display:flex;flex-direction:column;gap:8px">
-    <div style="font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#5E5A54">Side A · 4 tracks</div>
+    <div style="font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#5E5A54">Side A · 3 tracks</div>
     <h2 class="disp" style="margin:0;font-size:56px;letter-spacing:-2px">Case studies</h2>
   </div>
   <div id="dim" aria-hidden="true"></div>
@@ -231,9 +231,9 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
   // case studies
   const data = [
     { slug: 'lane', title: 'Lane', genre: 'APP', sleeve: '#2F5D46', cover: 'img/lane-cover.webp?v=3', label: '#E9CFC4', blurb: 'A fitness app designed for college athletes to manage training, track nutrition, and stay on top of their schedule.', role: 'UI/UX Designer', tools: 'Figma' },
-    { slug: 'star', title: 'Star', genre: 'GAME', sleeve: '#1E2A5A', label: '#F4D35E', blurb: 'A mobile game that takes kids on an adventure across the solar system.', role: 'UX designer / 2D artist', tools: 'Figma' },
-    { slug: 'game-studio', title: 'Game Studio', genre: 'GAME', sleeve: '#C9443A', label: '#F4EEE6', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' },
-    { slug: 'audio-match', title: 'Audio Match', genre: 'APP', sleeve: '#1B1B1B', label: '#7BC47F', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' }
+    { slug: 'star', title: 'Star', genre: 'GAME', sleeve: '#1E2A5A', cover: 'img/star-cover.webp?v=1', label: '#F4D35E', blurb: 'A mobile game that takes kids on an adventure across the solar system.', role: 'UX designer / 2D artist', tools: 'Figma' },
+    { slug: 'game-studio', title: 'Before<br>My Eyes', genre: 'GAME STUDIO', sleeve: '#C9443A', label: '#F4EEE6', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' },
+    // { slug: 'audio-match', title: 'Audio Match', genre: 'APP', sleeve: '#1B1B1B', label: '#7BC47F', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' }  (hidden for now)
   ];
   const shelf = document.getElementById('shelf');
   document.getElementById('sleeves').innerHTML = data.map((d, i) => {
@@ -244,7 +244,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
           <div style="position:absolute;top:13px;left:0;right:0;text-align:center;font:700 9px 'DM Sans',sans-serif;letter-spacing:2px;color:#1F1F1F">${n}</div>
           <div style="position:absolute;left:38px;top:38px;width:8px;height:8px;border-radius:50%;background:#F4EEE6"></div>
         </div></div></div>
-      <div class="cv${d.cover ? ' has-art' : ''}" style="background:${d.sleeve}">${d.cover ? `<img class="cv-art" src="${d.cover}" alt="" aria-hidden="true">` : ''}
+      <div class="cv${d.cover ? ' has-art' : ''}" style="background:${d.sleeve};--sl:${d.sleeve}">${d.cover ? `<img class="cv-art" src="${d.cover}" alt="" aria-hidden="true">` : ''}
         <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:3px"><span>${n}</span><span>${d.genre}</span></div>
         <div class="disp" style="font-size:38px;line-height:.95;letter-spacing:-1px">${d.title}</div>
       </div>
@@ -267,7 +267,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
     s.addEventListener('blur', () => pick(null));
     s.addEventListener('click', e => {
       // case studies with a finished page open it; the rest stay put for now
-      const page = { lane: 'lane.html' }[s.getAttribute('href').slice(1)];
+      const page = { lane: 'lane.html', star: 'star.html' }[s.getAttribute('href').slice(1)];
       if (page) { e.preventDefault(); location.href = page; }
       else e.preventDefault();
     });

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star — UX Case Study — Delaney Schappert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;800&family=Inter:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="star.css">
+<style>
+@font-face { font-family: "Lilita One"; src: url(fonts/lilita-star.woff2) format("woff2"); font-display: block; }
+html, body { margin: 0; background: #fff; overflow-x: clip; }
+body { font-family: Inter, system-ui, sans-serif; color: #111827; }
+#star * { box-sizing: border-box; }
+#star { container-type: inline-size; }
+.st-hero { position: relative; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; padding: 96px 24px 48px; }
+.st-word { margin: 0; font-family: "Lilita One", "Rethink Sans", Inter, system-ui, sans-serif; font-weight: 400; text-transform: uppercase; color: #e8322f; font-size: clamp(96px, 16cqw, 230px); line-height: 1.05; letter-spacing: 0.01em; text-shadow: 0 0.045em 0 #a8161b, 0 0.09em 0.12em rgba(120, 10, 14, .18); }
+.st-desc { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; max-width: 560px; }
+.st-phones { display: flex; gap: 14px; align-items: flex-start; }
+.st-ph { flex: 1 1 0; min-width: 0; filter: drop-shadow(0 16px 30px rgba(17, 24, 39, .14)) drop-shadow(0 3px 8px rgba(17, 24, 39, .06)); }
+.st-ph:nth-child(2) { margin-top: 12%; }
+.st-scr { aspect-ratio: 305.5 / 661.4; background: #1e2f64 var(--img) center / cover no-repeat; border-radius: 13% / 6%; }
+.st-ph:nth-child(1) .st-scr { -webkit-mask: linear-gradient(to bottom, transparent 0, #000 24%); mask: linear-gradient(to bottom, transparent 0, #000 24%); }
+.st-ph:nth-child(2) .st-scr { -webkit-mask: linear-gradient(to top, transparent 0, #000 24%); mask: linear-gradient(to top, transparent 0, #000 24%); }
+@media (min-width: 961px) {
+  /* Same frame width and side margins as Lane's first frame */
+  #star { --W: min(calc(100cqw - 240px), 1440px, calc((100vh - 240px) * 1.72)); --u: min(calc(var(--W) / 100), calc((100vh - 240px) / 52.78)); --uL: min(calc(var(--W) / 100), calc((100vh - 240px) / 66.94)); }
+  .st-hero { display: block; padding: 0; width: var(--W); max-width: none; margin: 30px auto 0; height: calc(66.94 * var(--uL)); aspect-ratio: auto; --off: calc(66.94 * var(--uL) - 52.78 * var(--u) + 3.4 * var(--u)); }
+  .st-word { position: absolute; left: 3.4%; top: calc(var(--off) + 13.4 * var(--u)); line-height: 1.21; font-size: calc(16 * var(--u)); }
+  .st-hero .st-rocket { top: calc(var(--off) + 2.4 * var(--u)); line-height: 0; }
+  .st-hero .st-rocket .st-ph-logo { width: auto; height: calc(28.6 * var(--u)); }
+  .st-desc { position: absolute; left: 3.4%; top: calc(var(--off) + 33 * var(--u)); width: min(calc(56 * var(--uL)), calc(var(--W) * 0.932 - 50 * var(--uL))); max-width: none; }
+  .st-phones { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .st-ph { position: absolute; width: calc(17.6 * var(--u)); }
+  .st-ph:nth-child(1) { left: auto; right: calc(3.4% + 18.3 * var(--u)); top: calc(var(--off) + 2.4 * var(--u)); }
+  .st-ph:nth-child(2) { left: auto; right: 3.4%; top: calc(var(--off) + 11.4 * var(--u)); margin: 0; }
+}
+.st-desc .st-name { font: 400 clamp(14px, 1.15vw, 18px)/1 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
+.st-rocket { margin: 0; line-height: 0; text-shadow: none; }
+.st-rocket img { display: block; width: min(60vw, 280px); height: auto; filter: drop-shadow(0 0 1px rgba(17, 24, 39, .28)) drop-shadow(0 14px 26px rgba(17, 24, 39, .16)); }
+.st-ph-logo { display: block; width: min(60vw, 280px); aspect-ratio: 913 / 1000; background: #e5e7eb; border-radius: 6px; }
+/* Designer / Role row, same as Lane */
+.st-by-sec { max-width: 1440px; margin: 0 auto; padding: 8px 24px 0; }
+.st-by-row { display: flex; justify-content: space-between; gap: 24px; margin: 0; padding-bottom: clamp(28px, 3cqw, 44px); border-bottom: 1px solid rgba(17, 24, 39, 0.14); }
+.st-by-row dt { font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; margin: 0 0 14px; }
+.st-by-row dd { font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; margin: 0; }
+@media (min-width: 961px) {
+  .st-by-sec { padding: clamp(24px, 3vw, 44px) 0 0; width: var(--W); max-width: none; margin: 0 auto; }
+  .st-by-row { padding-bottom: clamp(32px, calc(var(--W) * 0.045), 64px); }
+  .st-by-row { margin: 0 3.4%; }
+  .st-by-row > div:last-child { min-width: calc(17.6 * var(--u)); white-space: nowrap; }
+}
+
+/* Challenge + Problems: glassmorphic box over a soft orange + blue glow (same as Lane) */
+.st-ov { margin-top: clamp(48px, 5vw, 96px); padding: 0 24px clamp(60px, 7vw, 120px); }
+.st-ov-in { position: relative; isolation: isolate; width: min(100%, 62.25vw, 1075px); margin: 0 auto; }
+.st-ov-in::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 120%; height: 112%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(40% 55% at 22% 38%, rgba(36, 59, 129, 0.25), rgba(36, 59, 129, 0) 70%), radial-gradient(42% 60% at 80% 62%, rgba(232, 177, 48, 0.32), rgba(232, 177, 48, 0) 70%); filter: blur(30px); }
+.st-box { display: flex; flex-direction: column; gap: clamp(20px, 3.34vw, 56px); padding: clamp(24px, 3vw, 52px) clamp(20px, 3.34vw, 60px); border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.75); background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 24px 60px -24px rgba(20, 50, 35, 0.22), 0 0 0 1px rgba(17, 24, 39, 0.04); }
+.st-box h2 { margin: 0 0 8px; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
+.st-box p, .st-box li { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.st-box p + p { margin-top: 1.1em; }
+.st-box ul { margin: 0; padding-left: 1.5em; list-style: disc outside; }
+.st-box li::marker { color: #e72929; }
+.st-box .prob-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 960px) { .st-ov-in { width: 100%; } }
+
+/* High-fidelity screens: 3 x 2 grid, title in the same style as Lane's */
+.st-hifi { padding: clamp(40px, 7vw, 120px) 24px clamp(40px, 5vw, 90px); }
+.st-hifi-grid { margin-bottom: clamp(36px, 4.5vw, 72px); }
+.st-hifi-title { margin: 0 auto clamp(22px, 2.3vw, 44px); text-align: center; color: #8a9099; font: 300 13px/1.3 Inter, system-ui, sans-serif; }
+.st-hifi-grid { display: grid; grid-template-columns: repeat(3, min(256px, 26vw)); justify-content: center; column-gap: min(120px, 8vw); row-gap: min(72px, 5.5vw); }
+.st-hifi-grid .st-shot { filter: drop-shadow(0 16px 30px rgba(17, 24, 39, .14)) drop-shadow(0 3px 8px rgba(17, 24, 39, .06)); }
+.st-hifi-grid .st-scr { width: 100%; }
+@media (max-width: 600px) { .st-hifi-grid { grid-template-columns: repeat(2, 42vw); } }
+/* Updated Mars and Quests screens from Figma */
+.st-scr.st-img-mars { --img: url(img/star-mars.webp); }
+.st-scr.st-img-quests { --img: url(img/star-quests.webp?v=2); }
+
+/* Low Fidelity Wireframes button + panel (same as Lane) */
+.lowfi-wrap { padding: clamp(16px, 2vw, 28px) 0 clamp(24px, 3vw, 48px); text-align: center; }
+.lowfi-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto; padding: 8px 12px 8px 14px; border: 1px solid #8a9099; border-radius: 0; background: #fff; color: #8a9099; cursor: pointer; font: 300 13px/1.3 Inter, system-ui, sans-serif; }
+.lowfi-toggle:hover { border-color: #5f656e; background: rgba(138, 144, 153, 0.06); }
+.lowfi-toggle:focus-visible { outline: 2px solid #e72929; outline-offset: 3px; }
+.lowfi-arrow { width: 16px; height: 16px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.lowfi-toggle[aria-expanded="true"] .lowfi-arrow { transform: rotate(180deg); }
+.lowfi-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+.lowfi-panel.open { grid-template-rows: 1fr; opacity: 1; }
+.lowfi-inner { overflow: hidden; min-height: 0; }
+.st-wf-row { display: grid; grid-template-columns: repeat(4, min(210px, 19vw)); justify-content: center; column-gap: 4vw; padding: clamp(20px, 2.6vw, 40px) 16px clamp(16px, 2vw, 32px); }
+.st-wf { position: relative; aspect-ratio: 274 / 596; background: #fff; border-radius: 18.2% / 8.4%; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 14px 30px -14px rgba(20, 30, 60, 0.35); }
+.st-wf i { position: absolute; display: block; }
+.wf-cell { position: relative; min-width: 0; }
+.wf-cap { display: block; margin-top: 12px; text-align: center; color: #e72929; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .25s ease; }
+.wf-cell:hover .wf-cap, .wf-cell:focus-within .wf-cap { opacity: 1; transform: none; }
+@media (max-width: 700px) { .st-wf-row { grid-template-columns: repeat(2, 40vw); row-gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { .lowfi-panel, .lowfi-arrow { transition: none; } }
+
+
+/* Target audience: photo on the left, text on the right */
+.st-aud { padding: 0 24px clamp(48px, 5.5vw, 96px); }
+.st-aud-in { width: min(100%, 62.25vw, 1075px); margin: 0 auto; display: grid; grid-template-columns: 1fr; }
+.st-aud-photo { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 34px rgba(17, 24, 39, .14)); }
+.st-aud h2 { margin: 0 0 clamp(14px, 1.6vw, 24px); font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
+.st-aud h3 { margin: 0 0 6px; font: 400 clamp(16px, 1.2vw, 19px)/1.4 Inter, system-ui, sans-serif; color: #5f656e; }
+.st-aud p { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.st-aud p + h3 { margin-top: clamp(18px, 2vw, 30px); }
+@media (max-width: 760px) { .st-aud-in { grid-template-columns: 1fr; } .st-aud-photo { width: min(70%, 320px); margin: 0 auto; } }
+
+/* Game play: text on the left, Mars + Quests screens on the right */
+.st-gp { padding: 0 24px clamp(60px, 7vw, 120px); }
+.st-gp-in { position: relative; width: min(100%, 62.25vw, 1075px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.st-gp h2 { margin: 0 0 clamp(14px, 1.6vw, 24px); font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
+.st-gp p { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.st-gp p + p { margin-top: 1.1em; }
+.st-gp-phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 26px); align-items: start; }
+.st-gp-phones .st-shot { filter: drop-shadow(0 16px 30px rgba(17, 24, 39, .14)) drop-shadow(0 3px 8px rgba(17, 24, 39, .06)); }
+.st-gp-phones .st-shot:nth-child(2) { margin-top: 18%; }
+@media (max-width: 760px) { .st-gp-in { grid-template-columns: 1fr; } }
+.st-box a.prob-title { color: inherit; cursor: pointer; text-decoration-color: currentColor; transition: text-decoration-color .2s ease, text-decoration-thickness .2s ease; }
+.st-box a.prob-title:hover, .st-box a.prob-title:focus-visible { text-decoration-color: #e72929; text-decoration-thickness: 2.5px; outline: none; }
+
+
+/* Dust puff collectible: a hand taps the puff and the Mars fact pops up */
+.st-gp-puff { grid-column: 2; margin: clamp(24px, 3vw, 56px) 0 0; }
+.st-puff-stage { position: relative; width: 100%; aspect-ratio: 596 / 564; margin-bottom: 8%; }
+.st-puff-stage img { position: absolute; display: block; height: auto; max-width: none; }
+.st-fact { left: 0; top: 0; width: 100%; transform-origin: 50% 100%; }
+.st-puff-img { left: 20.64%; top: 50.35%; width: 53.69%; transform-origin: 50% 85%; }
+.st-hand { left: 40.2%; top: 76.6%; width: 15%; transform-origin: 49% 2%; filter: drop-shadow(0 6px 10px rgba(17, 24, 39, .18)); }
+.st-gp-puff figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.st-gp-puff.play .st-fact { animation: factPop 7s cubic-bezier(.34,1.4,.64,1) infinite; }
+.st-gp-puff.play .st-puff-img { animation: puffTap 7s ease-in-out infinite; }
+.st-gp-puff.play .st-hand { animation: handTap 7s ease-in-out infinite; }
+.st-gp-puff:not(.play) .st-fact, .st-gp-puff:not(.play) .st-hand { opacity: 0; }
+@keyframes handTap {
+  0.0%, 12.0% { opacity: 0; transform: scale(.85); }
+  15.4% { opacity: 1; transform: scale(1.04); }
+  18.0%, 21.4% { opacity: 1; transform: scale(1); }
+  24.0% { opacity: 1; transform: scale(.88); }
+  27.4% { opacity: 1; transform: scale(1); }
+  32.6% { opacity: 1; transform: scale(1); }
+  36.0%, 100% { opacity: 0; transform: scale(.9); }
+}
+@keyframes puffTap {
+  0.0%, 23.1% { transform: scale(1); }
+  25.7% { transform: scale(1.07, .9); }
+  29.1% { transform: scale(.97, 1.04); }
+  32.6%, 100% { transform: scale(1); }
+}
+@keyframes factPop {
+  0%, 24.9% { opacity: 0; transform: translateY(14%) scale(.55); }
+  31.7% { opacity: 1; transform: translateY(0) scale(1); }
+  88% { opacity: 1; transform: translateY(0) scale(1); }
+  94%, 100% { opacity: 0; transform: translateY(4%) scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-gp-puff .st-fact { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .st-gp-puff .st-hand { display: none; }
+  .st-gp-puff .st-puff-img { animation: none !important; }
+}
+@media (max-width: 760px) { .st-gp-puff { grid-column: 1; } }
+.st-gp-arrow { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.st-gp-arrow path { fill: none; stroke: #e72929; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .st-gp-arrow { display: none; } }
+.st-gp-puff-text { grid-column: 1; grid-row: 2; align-self: center; margin-top: clamp(24px, 3vw, 56px); }
+.st-gp-puff { grid-row: 2; }
+@media (max-width: 760px) { .st-gp-puff-text { grid-row: auto; } .st-gp-puff { grid-row: auto; } }
+
+/* Museum display: the Dust Puff floating inside its case */
+.st-museum { grid-column: 1 / -1; justify-self: center; width: min(100%, 500px); margin: 0; }
+.st-museum-stage { position: relative; width: 100%; aspect-ratio: 400 / 420; overflow: hidden; }
+.st-museum-stage img { position: absolute; display: block; max-width: none; height: auto; }
+.st-museum .case { left: -47.5%; top: -90.476%; width: 195%; }
+.st-museum .puff { left: 10%; top: 20.952%; width: 80%; animation: museumFloat 3.6s ease-in-out infinite; }
+@keyframes museumFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5%); } }
+@media (prefers-reduced-motion: reduce) { .st-museum .puff { animation: none; } }
+@media (max-width: 760px) { .st-museum { grid-column: 1; } }
+
+/* Shop: frame on the left, text on the right */
+.st-shop { padding: 0 24px clamp(60px, 7vw, 120px); }
+.st-shop-in { width: min(100%, 62.25vw, 1075px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.st-shop-phone { justify-self: center; width: min(100%, 260px); filter: drop-shadow(0 16px 30px rgba(17, 24, 39, .14)) drop-shadow(0 3px 8px rgba(17, 24, 39, .06)); }
+.st-shop h2 { margin: 0 0 clamp(14px, 1.6vw, 24px); font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
+.st-shop p { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.st-shop p + p { margin-top: 1.1em; }
+@media (max-width: 760px) { .st-shop-in { grid-template-columns: 1fr; } }
+.st-scr.st-img-shop { --img: url(img/star-shop.webp?v=4); }
+/* fade-up reveal */
+@keyframes revealUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.js-reveal [data-reveal] { opacity: 0; }
+.js-reveal [data-reveal].in { animation: revealUp .8s cubic-bezier(.22,.8,.3,1) both; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="lane-back" href="index.html#work" aria-label="Back to portfolio"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H3M9 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<main id="star">
+  <section class="st-hero" aria-labelledby="st-title">
+    <h1 class="st-word st-rocket" id="st-title" data-reveal><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Star: UX case study</span><span class="st-ph-logo" aria-hidden="true"></span></h1>
+    <p class="st-desc" data-reveal style="--d:.1s"><span class="st-name">Star</span> reimagines space exploration by combining education and adventure, encouraging players to travel across the solar system while learning through immersive gameplay.</p>
+    <div class="st-phones">
+      <div class="st-ph" data-reveal style="--d:.2s"><div class="st-scr st-img-login" role="img" aria-label="Star title screen with a Play button"></div></div>
+      <div class="st-ph" data-reveal style="--d:.3s"><div class="st-scr st-img-planets" role="img" aria-label="Star planets screen with Mercury, Venus, Earth and Mars levels"></div></div>
+    </div>
+  </section>
+  <section class="st-by-sec" aria-label="Project credits">
+    <dl class="st-by-row" data-reveal style="--d:.1s">
+      <div><dt>Designer</dt><dd>Delaney Schappert</dd></div>
+      <div><dt>Role</dt><dd>UI/UX Designer, 2D Designer</dd></div>
+    </dl>
+  </section>
+  <section class="st-ov" aria-labelledby="st-challenge">
+    <div class="st-ov-in" data-reveal>
+      <div class="st-box">
+        <div>
+          <h2 id="st-challenge">Pre-Launch: The Mission</h2>
+          <p>Kids are naturally curious about space, but most of the ways they learn about the planets come down to reading facts off a page or a screen. Star turns that curiosity into something they can actually explore, where learning happens by playing instead of memorizing.</p>
+          <p>Star sends players on missions across the solar system, where every planet is a new level with quests, coins, and collectibles to discover. Its colorful, inviting game world keeps kids coming back for more while quietly teaching real science along the way.</p>
+        </div>
+        <div>
+          <h2>Problems</h2>
+          <ul>
+            <li><a class="prob-title" href="#st-aud-title" data-go=".st-aud">Learning feels passive</a>: Many planet learning tools rely on reading and memorization instead of hands-on exploration, making it hard to keep younger audiences interested over time.</li>
+            <li><a class="prob-title" href="#st-bite" data-go=".st-gp-puff-text">Information overload</a>: Scientific facts can feel overwhelming without interactive ways to discover and apply them.</li>
+            <li><a class="prob-title" href="#st-shop-title" data-go=".st-shop">Nothing to work toward</a>: Kids love earning rewards and making things their own, but most learning tools offer no way to collect, unlock, or customize anything, so there’s little reason to keep coming back.</li>
+            <li><span class="prob-title">Built for every screen</span>: Kids play on whatever device is nearby, from a parent’s phone to a family tablet, so the game needs a responsive layout that stays easy to read and tap on any screen size.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+    <section class="st-hifi" aria-labelledby="st-hifi-title">
+    <h2 class="st-hifi-title" id="st-hifi-title" data-reveal>Liftoff: The High-Fidelity Screens</h2>
+    <div class="st-hifi-grid">
+      <div class="st-shot" data-reveal style="--d:0.0s"><div class="st-scr st-img-login" role="img" aria-label="Star title screen with a Play button"></div></div>
+      <div class="st-shot" data-reveal style="--d:0.1s"><div class="st-scr st-img-station" role="img" aria-label="Star station screen: Galaxy Market, Museum, Pet, Gear and Platform"></div></div>
+      <div class="st-shot" data-reveal style="--d:0.2s"><div class="st-scr st-img-planets" role="img" aria-label="Star planets screen with Mercury, Venus, Earth and Mars levels"></div></div>
+      <div class="st-shot" data-reveal style="--d:0.0s"><div class="st-scr st-img-mars" role="img" aria-label="Star Mars level screen"></div></div>
+      <div class="st-shot" data-reveal style="--d:0.1s"><div class="st-scr st-img-quests" role="img" aria-label="Star quests screen for Mars"></div></div>
+      <div class="st-shot" data-reveal style="--d:0.2s"><div class="st-scr st-img-shop" role="img" aria-label="Star pet shop screen showing Poko, a pink Star Puff"></div></div>
+    </div>
+    <div class="lowfi-wrap" data-reveal>
+      <button class="lowfi-toggle" id="lowfi-toggle" type="button" aria-expanded="false" aria-controls="lowfi-panel">
+        <span>Low Fidelity Wireframes</span>
+        <svg class="lowfi-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lowfi-panel" id="lowfi-panel" hidden>
+        <div class="lowfi-inner"><div class="st-wf-row"><div class="wf-cell"><div class="st-wf" tabindex="0" role="img" aria-label="Low fidelity wireframe of the title screen: title, a large circle for the rocket, and a Play button"><i style="left:10%;top:7%;width:80%;height:11%;background:#d9d9d9;border-radius:4px;"></i><i style="left:14%;top:24%;width:72%;height:33.1%;background:#d9d9d9;border-radius:50%;"></i><i style="left:40%;top:33%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:18%;top:70%;width:64%;height:9%;background:#b3b3b3;border-radius:999px;"></i><i style="left:32%;top:83%;width:36%;height:1.8%;background:#ececec;border-radius:999px;"></i><i style="left:38%;top:86.5%;width:24%;height:1.8%;background:#ececec;border-radius:999px;"></i></div><span class="wf-cap" aria-hidden="true">Title</span></div><div class="wf-cell"><div class="st-wf" tabindex="0" role="img" aria-label="Low fidelity wireframe of the station screen: coins, market, museum, pet, gear and a platform button"><i style="left:6%;top:5%;width:12%;height:5.52%;background:#b3b3b3;border-radius:50%;"></i><i style="left:60%;top:5.6%;width:34%;height:4.4%;background:#b3b3b3;border-radius:999px;"></i><i style="left:20%;top:14%;width:60%;height:6%;background:#d9d9d9;border-radius:3px;"></i><i style="left:6%;top:23.5%;width:88%;height:20%;background:#d9d9d9;border-radius:4px;"></i><i style="left:6%;top:23.5%;width:88%;height:3.6%;background:#c4c4c4;border-radius:4px 4px 0 0;"></i><i style="left:30%;top:31%;width:40%;height:4%;background:#ececec;border-radius:999px;"></i><i style="left:6%;top:46.5%;width:54%;height:21%;background:#d9d9d9;border-radius:4px;"></i><i style="left:63%;top:46.5%;width:31%;height:10%;background:#d9d9d9;border-radius:4px;"></i><i style="left:63%;top:57.5%;width:31%;height:10%;background:#d9d9d9;border-radius:4px;"></i><i style="left:6%;top:71%;width:88%;height:8.5%;background:#8b8b8b;border-radius:999px;"></i></div><span class="wf-cap" aria-hidden="true">Station</span></div><div class="wf-cell"><div class="st-wf" tabindex="0" role="img" aria-label="Low fidelity wireframe of the planets screen: title and staggered level cards with launch buttons"><i style="left:14%;top:5.5%;width:72%;height:7%;background:#d9d9d9;border-radius:3px;"></i><i style="left:8%;top:14.5%;width:84%;height:1.2%;background:#c4c4c4;border-radius:999px;"></i><i style="left:8%;top:19%;width:40%;height:21%;background:#d9d9d9;border-radius:6% / 3%;"></i><i style="left:18%;top:21.2%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:16%;top:34.5%;width:24%;height:3.4%;background:#b3b3b3;border-radius:999px;"></i><i style="left:8%;top:44%;width:40%;height:21%;background:#d9d9d9;border-radius:6% / 3%;"></i><i style="left:18%;top:46.2%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:16%;top:59.5%;width:24%;height:3.4%;background:#b3b3b3;border-radius:999px;"></i><i style="left:8%;top:69%;width:40%;height:21%;background:#d9d9d9;border-radius:6% / 3%;"></i><i style="left:18%;top:71.2%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:16%;top:84.5%;width:24%;height:3.4%;background:#b3b3b3;border-radius:999px;"></i><i style="left:52%;top:19.0%;width:40%;height:21%;background:#d9d9d9;border-radius:6% / 3%;"></i><i style="left:62%;top:21.2%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:60%;top:34.5%;width:24%;height:3.4%;background:#b3b3b3;border-radius:999px;"></i><i style="left:52%;top:44.0%;width:40%;height:21%;background:#d9d9d9;border-radius:6% / 3%;"></i><i style="left:62%;top:46.2%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:60%;top:59.5%;width:24%;height:3.4%;background:#b3b3b3;border-radius:999px;"></i><i style="left:52%;top:69.0%;width:40%;height:21%;background:#d9d9d9;border-radius:6% / 3%;"></i><i style="left:62%;top:71.2%;width:20%;height:9.19%;background:#c4c4c4;border-radius:50%;"></i><i style="left:60%;top:84.5%;width:24%;height:3.4%;background:#b3b3b3;border-radius:999px;"></i></div><span class="wf-cap" aria-hidden="true">Planets</span></div><div class="wf-cell"><div class="st-wf" tabindex="0" role="img" aria-label="Low fidelity wireframe of the shop screen: item info, the pet, arrows, and back, buy and next buttons"><i style="left:0%;top:0%;width:100%;height:17%;background:#d9d9d9;"></i><i style="left:30%;top:6.5%;width:40%;height:5.5%;background:#fff;border-radius:3px;"></i><i style="left:84%;top:7%;width:9%;height:4.2%;background:#b3b3b3;border-radius:3px;"></i><i style="left:20%;top:22%;width:60%;height:19%;background:#ececec;border-radius:5px;"></i><i style="left:28%;top:25.5%;width:44%;height:2.6%;background:#c4c4c4;border-radius:999px;"></i><i style="left:30%;top:30.5%;width:40%;height:1.8%;background:#d9d9d9;border-radius:999px;"></i><i style="left:30%;top:34%;width:40%;height:1.8%;background:#d9d9d9;border-radius:999px;"></i><i style="left:30%;top:37.5%;width:40%;height:1.8%;background:#d9d9d9;border-radius:999px;"></i><i style="left:30%;top:45%;width:40%;height:18.39%;background:#d9d9d9;border-radius:50%;"></i><i style="left:7%;top:53%;width:8%;height:3.6%;background:#b3b3b3;border-radius:2px;"></i><i style="left:85%;top:53%;width:8%;height:3.6%;background:#b3b3b3;border-radius:2px;"></i><i style="left:0%;top:68%;width:100%;height:32%;background:#f4f4f4;"></i><i style="left:28%;top:73%;width:44%;height:5%;background:#c4c4c4;border-radius:3px;"></i><i style="left:7%;top:85%;width:26%;height:6.5%;background:#b3b3b3;border-radius:999px;"></i><i style="left:37%;top:85%;width:26%;height:6.5%;background:#8b8b8b;border-radius:999px;"></i><i style="left:67%;top:85%;width:26%;height:6.5%;background:#b3b3b3;border-radius:999px;"></i></div><span class="wf-cap" aria-hidden="true">Shop</span></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="st-aud" aria-labelledby="st-aud-title">
+    <div class="st-aud-in">
+      <div data-reveal style="--d:.12s">
+        <h2 id="st-aud-title">Built for Little Astronauts</h2>
+        <h3>Elementary School Kids (Grades K–5)</h3>
+        <p>Star’s target audience is elementary school kids: young explorers, around ages 5 to 11, who are curious about space and learn best by doing. Many are still building their reading skills and often play on a parent’s phone or a family tablet, so Star uses big, easy-to-tap buttons, short bits of text, bright visuals, and quick rewards to keep them engaged.</p>
+        <h3>Parents and Teachers</h3>
+        <p>The adults who choose what kids play. They look for safe, age-appropriate games that turn screen time into real learning, whether it’s at home after school or as a fun science activity in the classroom.</p>
+      </div>
+    </div>
+  </section>
+  <section class="st-gp" id="gameplay" aria-labelledby="st-gp-title">
+    <div class="st-gp-in">
+      <svg class="st-gp-arrow" aria-hidden="true"><path class="ln"/><path class="hd"/></svg>
+      <div data-reveal>
+        <h2 id="st-gp-title">Learning by Doing: Missions, Not Memorization</h2>
+        <p>Every level takes players to a new planet in the solar system. Instead of reading facts off a page, kids land on the planet and complete quests built around what makes it unique, like repairing the rover and restoring research on Mars.</p>
+        <p>Finishing quests earns up to three stars, and coins collected along the way can be spent in the Galaxy Market to unlock pets and customize their character. Each planet also hides collectibles that reveal extra facts about that planet and fill the Museum, giving kids a reason to keep exploring and learning more.</p>
+      </div>
+      <div class="st-gp-phones">
+        <div class="st-shot" data-reveal style="--d:.1s"><div class="st-scr st-img-mars" role="img" aria-label="Star Mars level screen with the alien guide saying Complete Quests"></div></div>
+        <div class="st-shot" data-reveal style="--d:.2s"><div class="st-scr st-img-quests" role="img" aria-label="Star quests screen for Mars: repair the rover, restore research, find 3 dust puffs"></div></div>
+      </div>
+      <div class="st-gp-puff-text" data-reveal>
+        <h2 id="st-bite">Bite-Sized Discoveries: One Fact at a Time</h2>
+        <p>Instead of hitting kids with a wall of science, Star hands out facts one at a time. Every planet has its own collectible inspired by what makes that planet unique, like Dust Puffs on Mars, where giant dust storms sweep across the surface. Each one hides a single, short fact about that planet, and it only appears when kids find and tap it.</p>
+        <p>Because every fact is earned through play, it feels like a reward instead of a lesson. Collected facts are saved in the Museum, so kids can revisit what they’ve discovered whenever they want.</p>
+      </div>
+      <figure class="st-gp-puff" data-reveal style="--d:.25s">
+        <div class="st-puff-stage" aria-hidden="true">
+          <img class="st-fact" src="img/star-fact-box.webp" alt="" width="1192" height="524" loading="lazy">
+          <img class="st-puff-img" src="img/star-dust-puff.svg" alt="" width="320" height="280" loading="lazy">
+          <img class="st-hand" src="img/star-hand.svg" alt="" width="214" height="272" loading="lazy">
+        </div>
+        <figcaption>Tap a Dust Puff to collect it and unlock a Mars fact: “A day on Mars is almost the same length as a day on Earth! One day on Mars lasts about 24 hours and 37 minutes.”</figcaption>
+      </figure>
+      <figure class="st-museum" data-reveal>
+        <div class="st-museum-stage" role="img" aria-label="The Dust Puff on display in a metal and glass museum case, gently floating">
+          <img class="case" src="img/star-case-back.svg" alt="" width="780" height="956" loading="lazy">
+          <img class="puff" src="img/star-dust-puff-case.svg" alt="" width="320" height="280" loading="lazy">
+          <img class="case" src="img/star-case-front.svg" alt="" width="780" height="956" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section class="st-shop" aria-labelledby="st-shop-title">
+    <div class="st-shop-in">
+      <div class="st-shop-phone" data-reveal><div class="st-scr st-img-shop" role="img" aria-label="Star pet shop screen showing Poko, a pink Star Puff, with Back, Buy and Next buttons"></div></div>
+      <div data-reveal style="--d:.12s">
+        <h2 id="st-shop-title">Earn It, Own It: Rewards Worth Coming Back For</h2>
+        <p>Every quest and collectible gives players something to work toward. Coins earned on each planet can be spent in the Galaxy Market, where kids unlock pets like Poko the Star Puff, each with its own home planet, species, and special power.</p>
+        <p>Kids can also pick up new gear to customize their character, making the game feel like their own. With always something new to unlock, there’s a reason to launch another mission and keep learning.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+    else io.observe(el);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('lowfi-toggle'), panel = document.getElementById('lowfi-panel');
+  if (!btn || !panel) return;
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open);
+    if (open) {
+      panel.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.add('open'); }); });
+    } else {
+      panel.classList.remove('open');
+      var done = function () { if (btn.getAttribute('aria-expanded') !== 'true') panel.hidden = true; };
+      panel.addEventListener('transitionend', done, { once: true });
+      setTimeout(done, 600);
+    }
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll('a.prob-title[data-go]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var t = document.querySelector(a.getAttribute('data-go')); if (!t) return;
+    e.preventDefault();
+    var smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    t.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+  });
+});
+</script>
+
+<script>
+(function () {
+  var wrap = document.querySelector('.st-gp-in'); if (!wrap) return;
+  var svg = wrap.querySelector('.st-gp-arrow'), q = wrap.querySelector('.st-gp-phones .st-shot:nth-child(2)'), puff = wrap.querySelector('.st-puff-img');
+  function draw() {
+    if (!q || !puff || getComputedStyle(svg).display === 'none') return;
+    var W = wrap.getBoundingClientRect(), Q = q.getBoundingClientRect(), P = puff.getBoundingClientRect();
+    // start just right of the "Find 3 dust puffs" pill, outside the Quests screen
+    var x1 = Q.left - W.left + Q.width * 0.88, y1 = Q.top - W.top + Q.height * 0.708;
+    // end at the dust puff's upper right, coming in from the side
+    var x2 = P.right - W.left - P.width * 0.1, y2 = P.top - W.top + P.height * 0.42;
+    var cx1 = x1 + Q.width * 0.95, cy1 = y1 + (y2 - y1) * 0.25, cx2 = x2 + Q.width * 0.75, cy2 = y2 + (y2 - y1) * 0.02;
+    svg.querySelector('.ln').setAttribute('d', 'M' + x1 + ' ' + y1 + ' C' + cx1 + ' ' + cy1 + ' ' + cx2 + ' ' + cy2 + ' ' + x2 + ' ' + y2);
+    var ang = Math.atan2(y2 - cy2, x2 - cx2), L = 11, sp = 0.5;
+    var a1x = x2 - L * Math.cos(ang - sp), a1y = y2 - L * Math.sin(ang - sp), a2x = x2 - L * Math.cos(ang + sp), a2y = y2 - L * Math.sin(ang + sp);
+    svg.querySelector('.hd').setAttribute('d', 'M' + a1x + ' ' + a1y + ' L' + x2 + ' ' + y2 + ' L' + a2x + ' ' + a2y);
+  }
+  draw(); window.addEventListener('resize', draw); window.addEventListener('load', draw);
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(wrap);
+})();
+</script>
+
+<script>
+(function () {
+  var f = document.querySelector('.st-gp-puff'); if (!f || !('IntersectionObserver' in window)) { if (f) f.classList.add('play'); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { if (!f.classList.contains('play')) { setTimeout(function () { f.classList.add('play'); }, 400); } }
+      else f.classList.remove('play');
+    });
+  }, { threshold: 0.4 }).observe(f);
+})();
+</script>
+</body>
+</html>
