@@ -28,7 +28,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
   .st-hero { display: block; padding: 0; width: var(--W); max-width: none; margin: 30px auto 0; height: calc(66.94 * var(--uL)); aspect-ratio: auto; --off: calc(66.94 * var(--uL) - 52.78 * var(--u) + 3.4 * var(--u)); }
   .st-word { position: absolute; left: 3.4%; top: calc(var(--off) + 13.4 * var(--u)); line-height: 1.21; font-size: calc(16 * var(--u)); }
   .st-hero .st-rocket { top: calc(var(--off) + 2.4 * var(--u)); line-height: 0; }
-  .st-hero .st-rocket .st-alien { display: block; width: auto; height: calc(28.6 * var(--u)); aspect-ratio: 728 / 768; }
+  .st-hero .st-rocket .st-alien { display: block; width: auto; height: calc(28.6 * var(--u)); aspect-ratio: 728 / 768; margin-left: calc(6 * var(--u)); }
   .st-desc { position: absolute; left: 3.4%; top: calc(var(--off) + 33 * var(--u)); width: min(calc(56 * var(--uL)), calc(var(--W) * 0.932 - 50 * var(--uL))); max-width: none; }
   .st-phones { position: absolute; inset: 0; display: block; pointer-events: none; }
   .st-ph { position: absolute; width: calc(17.6 * var(--u)); }
@@ -37,7 +37,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 }
 .st-desc .st-name { font: 400 clamp(14px, 1.15vw, 18px)/1 Inter, system-ui, sans-serif; text-transform: uppercase; color: #e72929; }
 .st-rocket { margin: 0; line-height: 0; text-shadow: none; }
-.st-rocket img.st-alien { filter: none; }
+.st-rocket img.st-alien { filter: none; margin-left: 24px; }
 .st-rocket img { display: block; width: min(60vw, 280px); height: auto; filter: drop-shadow(0 0 1px rgba(17, 24, 39, .28)) drop-shadow(0 14px 26px rgba(17, 24, 39, .16)); }
 .st-ph-logo { display: block; width: min(60vw, 280px); aspect-ratio: 913 / 1000; background: #e5e7eb; border-radius: 6px; }
 /* Designer / Role row, same as Lane */
