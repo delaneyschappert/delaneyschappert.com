@@ -19,7 +19,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{background:#E0533F}50%{background:#7A2E26}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sl .cv.has-art{overflow:hidden}.sl .cv-art{position:absolute;left:9%;top:7%;width:82%;height:82%;object-fit:contain;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}.sl .cv.has-art>div{position:relative;z-index:1}.sl .cv.has-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,var(--sl,#2F5D46) 18%,color-mix(in srgb,var(--sl,#2F5D46) 85%,transparent) 45%,color-mix(in srgb,var(--sl,#2F5D46) 0%,transparent));z-index:0}
+.sl .cv.has-art{overflow:hidden}.sl .cv.full-art{background:linear-gradient(#16143e,#28235e) !important}.sl .cv.full-art .cv-art{left:0;top:7%;width:100%;height:100%;object-fit:cover;filter:none}.sl .cv.full-art::after{display:none}.sl .cv-art{position:absolute;left:9%;top:7%;width:82%;height:82%;object-fit:contain;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}.sl .cv.has-art>div{position:relative;z-index:1}.sl .cv.has-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,var(--sl,#2F5D46) 18%,color-mix(in srgb,var(--sl,#2F5D46) 85%,transparent) 45%,color-mix(in srgb,var(--sl,#2F5D46) 0%,transparent));z-index:0}
 </style>
 <style>
 /* Scroll animation: things rise up a little and fade in as they come into view */
@@ -39,7 +39,8 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 .next:hover{color:#fff}
 .name-link{color:inherit;text-decoration:none;cursor:pointer;transition:color .2s ease}
 .name-link:hover,.name-link:focus-visible{color:#E0533F;outline:none}
-.next.next-light{color:#1F1F1F}
+.next.next-light{color:#1F1F1F;transition:opacity .25s ease,color .2s ease}
+#shelf:has(.sl.on) .next-light{opacity:0;pointer-events:none}
 .next.next-light:hover{color:#000}
 </style>
 <section class="wrap" id="top" data-h="900" style="background:#111010">
@@ -269,9 +270,9 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
   // case studies
   const data = [
     { slug: 'lane', title: 'Lane', genre: 'APP', sleeve: '#2F5D46', cover: 'img/lane-cover.webp?v=3', label: '#E9CFC4', blurb: 'A fitness app designed for college athletes to manage training, track nutrition, and stay on top of their schedule.', role: 'UI/UX Designer', tools: 'Figma' },
-    { slug: 'star', title: 'Star', genre: 'GAME', sleeve: '#1E2A5A', cover: 'img/star-cover.webp?v=1', label: '#F4D35E', blurb: 'A mobile game that takes kids on an adventure across the solar system.', role: 'UI/UX Designer / 2D Artist', tools: 'Figma' },
-    { slug: 'game-studio', title: 'Before<br>My Eyes', genre: 'GAME STUDIO', sleeve: '#C9443A', label: '#F4EEE6', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' },
-    // { slug: 'audio-match', title: 'Audio Match', genre: 'APP', sleeve: '#1B1B1B', label: '#7BC47F', blurb: '[ONE-LINE DESCRIPTION]', role: '[ROLE]', tools: '[TOOLS]' }  (hidden for now)
+    { slug: 'star', title: 'Star', genre: 'GAME', sleeve: '#C9443A', cover: 'img/star-cover.webp?v=1', label: '#F4D35E', blurb: 'A mobile game that takes kids on an adventure across the solar system.', role: 'UI/UX Designer / 2D Artist', tools: 'Figma' },
+    { slug: 'game-studio', title: 'Before<br>My Eyes', genre: 'GAME STUDIO', sleeve: '#28235e', cover: 'img/bme-cover.webp?v=2', full: true, label: '#E4E0F5', blurb: 'A multi-universe game built around the idea that your life flashes before your eyes.', role: 'Lead UI/UX Designer', tools: 'Figma, Unreal Engine, Plastic SCM, Jira' },
+    // { slug: 'audio-match', title: 'Audio Match', genre: 'APP', sleeve: '#1B1B1B', label: '#7BC47F', blurb: 'A multi-universe game built around the idea that your life flashes before your eyes.', role: 'Lead UI/UX Designer', tools: 'Figma, Unreal Engine, Plastic SCM, Jira' }  (hidden for now)
   ];
   const shelf = document.getElementById('shelf');
   document.getElementById('sleeve-row').innerHTML = data.map((d, i) => {
@@ -282,9 +283,9 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
           <div style="position:absolute;top:13px;left:0;right:0;text-align:center;font:700 9px 'DM Sans',sans-serif;letter-spacing:2px;color:#1F1F1F">${n}</div>
           <div style="position:absolute;left:38px;top:38px;width:8px;height:8px;border-radius:50%;background:#F4EEE6"></div>
         </div></div></div>
-      <div class="cv${d.cover ? ' has-art' : ''}" style="background:${d.sleeve};--sl:${d.sleeve}">${d.cover ? `<img class="cv-art" src="${d.cover}" alt="" aria-hidden="true">` : ''}
+      <div class="cv${d.cover ? ' has-art' : ''}${d.full ? ' full-art' : ''}" style="background:${d.sleeve};--sl:${d.sleeve}">${d.cover ? `<img class="cv-art" src="${d.cover}" alt="" aria-hidden="true">` : ''}
         <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:3px"><span>${n}</span><span>${d.genre}</span></div>
-        <div class="disp" style="font-size:38px;line-height:.95;letter-spacing:-1px">${d.title}</div>
+        <div class="disp" style="font-size:38px;line-height:.95;letter-spacing:-1px"${d.full ? ' aria-label="' + d.title.replace('<br>',' ') + '"' : ''}>${d.full ? '' : d.title}</div>
       </div>
       <div class="info">
         <div style="font-size:15px;line-height:1.45">${d.blurb}</div>
@@ -305,7 +306,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
     s.addEventListener('blur', () => pick(null));
     s.addEventListener('click', e => {
       // case studies with a finished page open it; the rest stay put for now
-      const page = { lane: 'lane.html', star: 'star.html' }[s.getAttribute('href').slice(1)];
+      const page = { lane: 'lane.html', star: 'star.html', 'game-studio': 'bme.html' }[s.getAttribute('href').slice(1)];
       if (page) { e.preventDefault(); location.href = page; }
       else e.preventDefault();
     });

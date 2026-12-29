@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before My Eyes — UX Case Study — Delaney Schappert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; background: #fff; overflow-x: clip; }
+body { font-family: Inter, system-ui, sans-serif; color: #111827; }
+#bme * { box-sizing: border-box; }
+#bme { container-type: inline-size; --accent: #5B4CC4; }
+.lane-back {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 24px); left: 24px; z-index: 95;
+  display: flex; align-items: center; justify-content: center;
+  width: 50px; height: 50px; border-radius: 999px;
+  color: #000; text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.34));
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.08), 0 10px 28px -10px rgba(0, 0, 0, 0.08);
+  transition: opacity .15s ease, transform .15s ease;
+}
+.lane-back svg { width: 28px; height: 21px; display: block; }
+.lane-back:hover { opacity: 0.7; transform: translateX(-3px); }
+.lane-back:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+@media (max-width: 600px) { .lane-back { top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; width: 44px; height: 44px; } }
+.bm-hero { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; padding: 96px 24px 48px; }
+.bm-desc { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; max-width: 560px; }
+.bm-desc .bm-name { font: 400 clamp(14px, 1.15vw, 18px)/1 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-poster { margin: 0; line-height: 0; }
+.bm-poster img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: 0 24px 50px -18px rgba(24, 20, 70, .45), 0 4px 12px rgba(24, 20, 70, .12); }
+@media (min-width: 961px) {
+  #bme { --W: min(calc(100cqw - 240px), 1440px, calc((100vh - 240px) * 1.72)); --uL: min(calc(var(--W) / 100), calc((100vh - 240px) / 66.94)); }
+  .bm-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: end; gap: calc(var(--W) * 0.06); padding: max(0px, calc((66.94 * var(--uL) - 0.3871 * var(--W)) / 2)) calc(var(--W) * 0.034); width: var(--W); max-width: none; margin: 30px auto 0; }
+  .bm-desc { max-width: none; margin-bottom: -0.35em; width: calc(100% + var(--W) * 0.04); text-wrap: pretty; }
+}
+.bm-by-sec { max-width: 1440px; margin: 0 auto; padding: 8px 24px 0; }
+.bm-by-row { display: flex; justify-content: space-between; gap: 32px; margin: 0; padding-bottom: clamp(28px, 3cqw, 44px); border-bottom: 1px solid rgba(17, 24, 39, 0.14); }
+.bm-by-row dt { font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+.bm-by-row dd { font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; margin: 0; }
+@media (min-width: 961px) {
+  .bm-by-sec { padding: clamp(24px, 3vw, 44px) 0 0; width: var(--W); max-width: none; margin: 0 auto; }
+  .bm-by-row { margin: 0 3.4%; padding-bottom: clamp(32px, calc(var(--W) * 0.045), 64px); }
+}
+@media (max-width: 760px) { .bm-by-row { flex-direction: column; gap: 24px; } }
+.bm-ov { margin-top: clamp(48px, 5vw, 96px); padding: 0 24px clamp(60px, 7vw, 120px); }
+.bm-ov-in { position: relative; isolation: isolate; width: min(100%, 62.25vw, 1075px); margin: 0 auto; }
+.bm-ov-in::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 120%; height: 112%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(40% 55% at 22% 38%, rgba(91, 76, 196, 0.24), rgba(91, 76, 196, 0) 70%), radial-gradient(42% 60% at 80% 62%, rgba(40, 220, 255, 0.26), rgba(40, 220, 255, 0) 70%); filter: blur(30px); }
+.bm-box { display: flex; flex-direction: column; gap: clamp(20px, 3.34vw, 56px); padding: clamp(24px, 3vw, 52px) clamp(20px, 3.34vw, 60px); border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.75); background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 24px 60px -24px rgba(30, 24, 80, 0.22), 0 0 0 1px rgba(17, 24, 39, 0.04); }
+.bm-box h2 { margin: 0 0 8px; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-box p, .bm-box li { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.bm-box p + p { margin-top: 1.1em; }
+.bm-box ul { margin: 0; padding-left: 1.5em; list-style: disc outside; }
+.bm-box li::marker { color: var(--accent); }
+.bm-box .prob-title { color: #6b7280; }
+@media (max-width: 960px) { .bm-ov-in { width: 100%; } }
+.bm-team { padding: 0 24px clamp(60px, 7vw, 120px); }
+.bm-team-in { width: min(100%, 62.25vw, 1075px); margin: 0 auto; }
+.bm-team h2 { margin: 0 0 10px; text-align: center; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-team-intro { max-width: 760px; margin: 0 auto clamp(32px, 3.6vw, 56px); text-align: center; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.bm-team ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(20px, 2.4vw, 36px) clamp(16px, 2vw, 32px); text-align: center; }
+.bm-team li { flex: 0 0 calc((100% - 3 * clamp(16px, 2vw, 32px)) / 4); }
+@media (max-width: 760px) { .bm-team li { flex-basis: calc((100% - clamp(16px, 2vw, 32px)) / 2); } }
+.bm-team li { display: flex; flex-direction: column; gap: 4px; }
+.bm-team .bm-tn { font: 400 clamp(16px, 1.2vw, 19px)/1.4 Inter, system-ui, sans-serif; color: #4b5563; }
+.bm-team .bm-tr { font: 300 clamp(14px, 1.05vw, 17px)/1.5 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: balance; }
+@media (max-width: 960px) { .bm-team-in { width: 100%; } }
+.bm-base { padding: 0 24px clamp(60px, 7vw, 120px); }
+.bm-base-in { width: min(100%, 62.25vw, 1075px); margin: 0 auto; }
+.bm-base h2 { margin: 0 0 10px; text-align: center; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-base-intro { max-width: 760px; margin: 0 auto clamp(32px, 3.6vw, 56px); text-align: center; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.bm-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(24px, 4vw, 64px); }
+.bm-grp h3 { margin: 0 0 14px; font: 400 13px/1.3 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #8a9099; }
+.bm-row { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.2vw, 18px); align-items: center; }
+.bm-row img { display: block; height: clamp(44px, 4.4vw, 64px); width: auto; }
+.bm-grp-wide { grid-column: 1 / -1; }
+.bm-sticks { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(28px, 4vw, 64px); margin-top: clamp(40px, 4.6vw, 72px); }
+.bm-sticks figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: calc(clamp(72px, 7vw, 104px) * 0.2 + 12px); }
+.bm-sticks figcaption { font: 300 13px/1.3 Inter, system-ui, sans-serif; color: #8a9099; }
+.bm-stick { position: relative; width: clamp(72px, 7vw, 104px); aspect-ratio: 126 / 121.75; }
+.bm-stick .bm-stick-base, .bm-stick img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bm-stick .bm-stick-base { border-radius: 50%; background: var(--disc, #000); animation: bmOrbit 1.2s linear infinite; --r: 17%; }
+.bm-stick img { animation: bmOrbit 1.2s linear infinite; --r: -9%; }
+@keyframes bmOrbit { from { transform: rotate(90deg) translateX(var(--r)) rotate(-90deg); } to { transform: rotate(450deg) translateX(var(--r)) rotate(-450deg); } }
+@media (prefers-reduced-motion: reduce) { .bm-stick .bm-stick-base, .bm-stick img { animation: none; } }
+@media (max-width: 760px) { .bm-btns { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .bm-base-in { width: 100%; } }
+.bm-worlds { padding: 0 24px clamp(60px, 7vw, 120px); }
+.bm-worlds-in { width: min(100%, 62.25vw, 1075px); margin: 0 auto; }
+.bm-worlds > .bm-worlds-in > h2, .bm-world h3.bm-wt { text-align: center; }
+.bm-worlds h2 { margin: 0 0 10px; text-align: center; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-world { margin-top: clamp(36px, 4vw, 64px); padding: clamp(28px, 3.4vw, 56px) clamp(20px, 3.34vw, 60px); border-radius: 28px; background: #faf9ff; box-shadow: 0 0 0 1px rgba(91, 76, 196, .08); }
+.bm-world h3.bm-wt { margin: 0 0 10px; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: #4b5563; letter-spacing: .02em; }
+.bm-world .bm-base-intro { margin-bottom: clamp(28px, 3vw, 44px); }
+.bm-world .bm-sticks { margin-top: clamp(32px, 3.6vw, 56px); }
+.bm-hands { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: clamp(28px, 5vw, 80px); margin-top: clamp(20px, 2.4vw, 36px); }
+.bm-hands figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bm-hands img { display: block; height: clamp(80px, 8vw, 120px); width: auto; }
+.bm-hands figcaption, .bm-try { font: 300 13px/1.3 Inter, system-ui, sans-serif; color: #8a9099; }
+.bm-try { text-align: center; margin: 14px 0 0; }
+.bm-world-hands { cursor: url(img/bme-smores/cursor-open.png) 30 6, auto; }
+.bm-world-hands .bm-row img, .bm-world-hands .bm-hands img, .bm-world-hands .bm-stick { cursor: url(img/bme-smores/cursor-point.png) 26 0, pointer; }
+.bm-world-hands.grab, .bm-world-hands.grab * { cursor: url(img/bme-smores/cursor-closed.png) 27 20, grabbing !important; }
+.bm-world-hands .bm-row img { transition: transform .15s ease; }
+.bm-world-hands .bm-row img:hover { transform: scale(1.08); }
+.bm-sub { margin: clamp(36px, 4vw, 64px) 0 0; text-align: center; font: 500 clamp(14px, 1.15vw, 17px)/1.3 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.bm-wood { margin-top: 16px; padding: clamp(24px, 3vw, 44px) clamp(16px, 2.4vw, 40px); border-radius: 20px; background: #ead7bb; display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 3vw, 40px); }
+.bm-eng-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(18px, 2.6vw, 40px); }
+.bm-eng-row img { display: block; height: auto; width: calc(var(--w) / 134 * clamp(60px, 5.6vw, 84px)); }
+.bm-eng-stick { width: clamp(76px, 7vw, 104px); aspect-ratio: 1; background: url(img/bme-flower/eng-stick-strip.png) 0 0 / 800% 100% no-repeat; animation: bmEng 1.2s steps(8) infinite; }
+@keyframes bmEng { to { background-position: 114.2857% 0; } }
+@media (prefers-reduced-motion: reduce) { .bm-eng-stick { animation: none; } }
+.bm-count { padding: 0 24px clamp(60px, 7vw, 120px); }
+.bm-count-in { width: min(100%, 62.25vw, 1075px); margin: 0 auto; }
+.bm-count h2 { margin: 0 0 10px; text-align: center; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-count-stage { display: grid; place-items: center; padding: clamp(40px, 5vw, 72px) 24px; border-radius: 28px; background: radial-gradient(circle at 50% 45%, #3a2f7a 0%, #1d1840 55%, #120f2a 100%); box-shadow: 0 0 60px rgba(91,76,196,.25); }
+.bm-count-anim { width: clamp(150px, 14vw, 220px); aspect-ratio: 256 / 262; background: url(img/bme-countdown.png) 0 0 / 3600% 100% no-repeat; animation: bmCount 3.6s infinite; filter: drop-shadow(0 0 10px rgba(160,200,255,.45)); }
+@keyframes bmCount { 0% { background-position-x: 0%; animation-timing-function: steps(35, end); } 83.33%, 100% { background-position-x: 100%; } }
+.bm-menu-vid { display: block; width: 100%; aspect-ratio: 1088 / 610; object-fit: cover; border-radius: 20px; background: #000; box-shadow: 0 20px 60px rgba(29,24,64,.25); }
+.bm-opt { display: grid; grid-template-columns: 1fr auto; gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(56px, 6vw, 96px); }
+.bm-opt-txt .bm-sub { margin: 0 0 12px; text-align: left; font: 500 clamp(14px,1.15vw,17px)/1.3 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.bm-opt-txt p { margin: 0 0 1em; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.bm-opt img { display: block; width: clamp(240px, 22vw, 340px); height: auto; border-radius: 24px; box-shadow: 0 20px 60px rgba(29,24,64,.18); }
+@media (max-width: 760px) { .bm-opt { grid-template-columns: 1fr; justify-items: center; } }
+.bm-opt.bm-opt-rev { grid-template-columns: auto 1fr; }
+.bm-opt img.bm-pause-img { width: clamp(260px, 26vw, 400px); }
+@media (max-width: 760px) { .bm-opt.bm-opt-rev { grid-template-columns: 1fr; } .bm-opt.bm-opt-rev img { order: 2; } }
+.bm-opt img.bm-rc-img { display: block; width: clamp(240px, 22vw, 330px); height: auto; border-radius: 0; box-shadow: none; transform: rotate(-2deg); filter: drop-shadow(0 6px 18px rgba(29,24,64,.14)); }
+.bm-close { padding: 0 24px; margin: 0 0 clamp(40px, 5vw, 80px); }
+.bm-close-in { max-width: 760px; margin: 0 auto; text-align: center; }
+.bm-close h2 { margin: 0 0 10px; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
+.bm-close p { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
+.bm-close p + p { margin-top: 1em; }
+.bm-home { display: block; max-width: 760px; margin: calc(clamp(64px, 7vw, 120px) + 8.9vw) auto 56px; padding: 0 24px; text-align: center; font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); text-decoration: underline transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .2s ease; }
+.bm-home:hover, .bm-home:focus-visible { text-decoration-color: currentColor; outline: none; }
+@media (prefers-reduced-motion: reduce) { .bm-count-anim { animation: none; background-position-x: 100%; } }
+.bm-wood figcaption { font: 300 13px/1.3 Inter, system-ui, sans-serif; color: #6b4a33; text-align: center; margin-top: 10px; }
+.bm-world-flower { cursor: url(img/bme-flower/cursor-open.png) 12 0, auto; }
+.bm-world-flower .bm-row img, .bm-world-flower .bm-hands img, .bm-world-flower .bm-stick, .bm-world-flower .bm-eng-row img, .bm-world-flower .bm-eng-stick { cursor: url(img/bme-flower/cursor-point.png) 3 0, pointer; }
+.bm-world-flower.grab, .bm-world-flower.grab * { cursor: url(img/bme-flower/cursor-closed.png) 19 12, grabbing !important; }
+.bm-hands { --H: clamp(130px, 11vw, 160px); }
+.bm-hands img.bm-fh { width: auto; height: calc(var(--h) / 731 * var(--H)); }
+.bm-hands img.bm-sh { width: auto; height: calc(var(--h) / 267.85 * var(--H)); }
+.bm-row.bm-px img, .bm-px-stick img, .bm-px-stick .bm-stick-base { image-rendering: pixelated; }
+.bm-px-stick { aspect-ratio: 1; }
+.bm-px-stick .bm-stick-base { border-radius: 0; background: var(--base) center / 100% 100% no-repeat; animation-timing-function: steps(8); }
+.bm-px-stick img { animation-timing-function: steps(8); }
+@keyframes revealUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.js-reveal [data-reveal] { opacity: 0; }
+.js-reveal [data-reveal].in { animation: revealUp .8s cubic-bezier(.22,.8,.3,1) both; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="lane-back" href="index.html#work" aria-label="Back to portfolio"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H3M9 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<main id="bme">
+  <section class="bm-hero" aria-labelledby="bm-title">
+    <h1 id="bm-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0">Before My Eyes: UX case study</h1>
+    <p class="bm-desc" data-reveal><span class="bm-name">Before My Eyes</span> is a short, experiential, multi-universe game/installation built around the familiar cultural idea that, at or near death, your life flashes before your eyes.</p>
+    <figure class="bm-poster" data-reveal style="--d:.15s"><img src="img/bme-poster.webp" width="1800" height="1391" alt="Before My Eyes poster: the title in white and purple serif letters beside a glowing blue swirling portal on a deep navy background"></figure>
+  </section>
+  <section class="bm-by-sec" aria-label="Project credits">
+    <dl class="bm-by-row" data-reveal style="--d:.1s">
+      <div><dt>Designer</dt><dd>Delaney Schappert</dd></div>
+      <div><dt>Role</dt><dd>Lead UI/UX Designer</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Unreal Engine, Plastic SCM, Jira</dd></div>
+    </dl>
+  </section>
+  <section class="bm-ov" aria-labelledby="bm-brief">
+    <div class="bm-ov-in" data-reveal>
+      <div class="bm-box">
+        <div>
+          <h2 id="bm-brief">Before the Flash: The Brief</h2>
+          <p>Before My Eyes is a two-semester game project, running from August 2026 to May 2027, made by a team of seven. Players step through a portal into a series of short universes, each with its own world, art style, and mini-game, from arranging flowers to Dog + Bee Chase to roasting s’mores. The first semester’s build was presented at the Clark Game Expo, and the game is still in progress.</p>
+          <p>No two playthroughs last the same amount of time. When a player presses Begin, the game quietly assigns them a lifespan based on the real position of the interstellar comet 3I/ATLAS, using NASA/JPL Horizons data stored in the game and mixed with a bit of randomness. Players never see a timer, and there’s no time limit on any single world, so they can linger wherever they like until their time runs out and the game gently comes to an end. Like the comet’s one-time pass through our solar system, each journey is temporary and can’t be repeated.</p>
+          <p>Because every universe looks and plays differently, the interface has to do a lot of quiet work. It’s diegetic, meaning it lives inside the game world instead of floating on top of it, so every button, cursor, and menu has to look like it belongs in its universe. It still needs to feel like one game, and it has to make sense to someone walking up to play for the very first time. Players use an Xbox or PlayStation controller instead of a mouse, so every button is designed to be selected with a controller and read from a distance, not clicked up close.</p>
+        </div>
+        <div>
+          <h2>Problems</h2>
+          <ul>
+            <li><span class="prob-title">Every World Looks Different</span>: Each universe has its own art style, so buttons and controls need to match their world while still working the same way everywhere.</li>
+            <li><span class="prob-title">UI That Lives in the World</span>: The interface is diegetic, so it can’t sit on top of the game like a normal menu. It has to feel like part of each scene without getting lost in it.</li>
+            <li><span class="prob-title">No Tutorial</span>: The game drops players into each world without a tutorial, so they don’t know what to do right away. Every control has to be as intuitive as possible so players can figure things out just by looking and trying.</li>
+            <li><span class="prob-title">Everyone Should Be Able to Play</span>: A public game needs audio and accessibility settings that are easy to find and use.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bm-team" aria-labelledby="bm-team-title">
+    <div class="bm-team-in" data-reveal>
+      <h2 id="bm-team-title">The Team</h2>
+      <p class="bm-team-intro">Before My Eyes is made by a cross-functional team of seven, with production, programming, audio, 3D, 2D, VFX, and UI all coming together in one game. As the UI/UX designer, I work across those roles so the interface fits the art, sound, and code around it. Every week, the artists meet to share progress, give feedback, and keep each universe’s look consistent.</p>
+      <ul>
+          <li><span class="bm-tn">Lauren Gallagher</span><span class="bm-tr">Project Lead, Production &amp; Design, Audio, Programming</span></li>
+          <li><span class="bm-tn">Ojany Santos</span><span class="bm-tr">Audio</span></li>
+          <li><span class="bm-tn">Rumsha Lodi</span><span class="bm-tr">3D Design, 2D Design</span></li>
+          <li><span class="bm-tn">Lin Nguyen</span><span class="bm-tr">VFX, 3D Design</span></li>
+          <li><span class="bm-tn">Olivia Shipley</span><span class="bm-tr">2D Design</span></li>
+          <li><span class="bm-tn">Lorelei Thornton</span><span class="bm-tr">2D Design</span></li>
+          <li><span class="bm-tn">Delaney Schappert</span><span class="bm-tr">UI/UX Designer</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="bm-base" aria-labelledby="bm-base-title">
+    <div class="bm-base-in">
+      <div data-reveal>
+        <h2 id="bm-base-title">Press Start: The Baseline Buttons</h2>
+        <p class="bm-base-intro">Every world in Before My Eyes starts from the same set of controller buttons. These baseline buttons show up in the opening scene and the menus, and they cover both Xbox and PlayStation layouts, from the face buttons to the bumpers, triggers, D-pad, and sticks. They share one simple outline style with bold strokes and large labels, so they’re easy to read from a distance and easy to restyle for each universe.</p>
+      </div>
+      <div class="bm-btns" data-reveal style="--d:.1s">
+        <div class="bm-grp"><h3>Xbox</h3><div class="bm-row"><img src="img/bme-btn/y.png" alt="Y button"><img src="img/bme-btn/x.png" alt="X button"><img src="img/bme-btn/b.png" alt="B button"><img src="img/bme-btn/a.png" alt="A button"></div></div>
+        <div class="bm-grp"><h3>PlayStation</h3><div class="bm-row"><img src="img/bme-btn/tri.png" alt="Triangle button"><img src="img/bme-btn/circle.png" alt="Circle button"><img src="img/bme-btn/square.png" alt="Square button"><img src="img/bme-btn/cross.png" alt="Cross button"></div></div>
+        <div class="bm-grp bm-grp-wide"><h3>Bumpers and triggers</h3><div class="bm-row"><img src="img/bme-btn/l1.png" alt="L1"><img src="img/bme-btn/r1.png" alt="R1"><img src="img/bme-btn/l2.png" alt="L2"><img src="img/bme-btn/r2.png" alt="R2"><img src="img/bme-btn/lb.png" alt="LB"><img src="img/bme-btn/rb.png" alt="RB"><img src="img/bme-btn/lt.png" alt="LT"><img src="img/bme-btn/rt.png" alt="RT"></div></div>
+        <div class="bm-grp"><h3>D-pad</h3><div class="bm-row"><img src="img/bme-btn/dpad-up.png" alt="D-pad up"><img src="img/bme-btn/dpad-right.png" alt="D-pad right"><img src="img/bme-btn/dpad-down.png" alt="D-pad down"><img src="img/bme-btn/dpad-left.png" alt="D-pad left"></div></div>
+        <div class="bm-grp"><h3>Sticks and menu</h3><div class="bm-row"><img src="img/bme-btn/ls.png" alt="Left stick"><img src="img/bme-btn/rs.png" alt="Right stick"><img src="img/bme-btn/ls-press.png" alt="Press left stick"><img src="img/bme-btn/rs-press.png" alt="Press right stick"><img src="img/bme-btn/menu.png" alt="Menu button"></div></div>
+      </div>
+      <div class="bm-sticks" data-reveal style="--d:.2s">
+        <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-btn/stick-l.png" alt="Left stick with direction arrows moving in a circle"></div><figcaption>Left stick</figcaption></figure>
+        <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-btn/stick-r.png" alt="Right stick with direction arrows moving in a circle"></div><figcaption>Right stick</figcaption></figure>
+        <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-btn/thumb-l.png" alt="Left thumbstick moving in a circle"></div><figcaption>Left thumbstick</figcaption></figure>
+        <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-btn/thumb-r.png" alt="Right thumbstick moving in a circle"></div><figcaption>Right thumbstick</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="bm-worlds" aria-labelledby="bm-worlds-title">
+    <div class="bm-worlds-in">
+      <div data-reveal>
+        <h2 id="bm-worlds-title">One System, Three Worlds</h2>
+        <p class="bm-base-intro">Each universe takes the baseline buttons and gives them its own style. The layout and labels stay the same everywhere, so players never have to relearn the controls, but the look changes to match the world they’re in.</p>
+      </div>
+      <div class="bm-world bm-world-hands" id="bm-smores" data-reveal style="--d:.1s">
+        <h3 class="bm-wt">S’mores</h3>
+        <p class="bm-base-intro">The s’mores world’s buttons are made to look cartoony, with thick outlines and bold, rounded letters that match its playful art style.</p>
+        <div class="bm-btns">
+          <div class="bm-grp"><h3>Xbox</h3><div class="bm-row"><img src="img/bme-smores/y.png" alt="Y button"><img src="img/bme-smores/x.png" alt="X button"><img src="img/bme-smores/b.png" alt="B button"><img src="img/bme-smores/a.png" alt="A button"></div></div>
+          <div class="bm-grp"><h3>PlayStation</h3><div class="bm-row"><img src="img/bme-smores/tri.png" alt="Triangle button"><img src="img/bme-smores/circle.png" alt="Circle button"><img src="img/bme-smores/square.png" alt="Square button"><img src="img/bme-smores/cross.png" alt="Cross button"></div></div>
+          <div class="bm-grp bm-grp-wide"><h3>Bumpers and triggers</h3><div class="bm-row"><img src="img/bme-smores/l1.png" alt="L1"><img src="img/bme-smores/r1.png" alt="R1"><img src="img/bme-smores/l2.png" alt="L2"><img src="img/bme-smores/r2.png" alt="R2"><img src="img/bme-smores/lb.png" alt="LB"><img src="img/bme-smores/rb.png" alt="RB"><img src="img/bme-smores/lt.png" alt="LT"><img src="img/bme-smores/rt.png" alt="RT"></div></div>
+          <div class="bm-grp"><h3>D-pad</h3><div class="bm-row"><img src="img/bme-smores/dpad-up.png" alt="D-pad up"><img src="img/bme-smores/dpad-right.png" alt="D-pad right"><img src="img/bme-smores/dpad-down.png" alt="D-pad down"><img src="img/bme-smores/dpad-left.png" alt="D-pad left"></div></div>
+          <div class="bm-grp"><h3>Sticks and menu</h3><div class="bm-row"><img src="img/bme-smores/ls.png" alt="Left stick"><img src="img/bme-smores/rs.png" alt="Right stick"><img src="img/bme-smores/ls-press.png" alt="Press left stick"><img src="img/bme-smores/rs-press.png" alt="Press right stick"><img src="img/bme-smores/menu.png" alt="Menu button"></div></div>
+        </div>
+        <div class="bm-sticks">
+          <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-smores/stick-l.png" alt="Cartoony left stick with direction arrows moving in a circle"></div><figcaption>Left stick</figcaption></figure>
+          <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-smores/stick-r.png" alt="Cartoony right stick with direction arrows moving in a circle"></div><figcaption>Right stick</figcaption></figure>
+          <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-smores/thumb-l.png" alt="Cartoony left thumbstick moving in a circle"></div><figcaption>Left thumbstick</figcaption></figure>
+          <figure><div class="bm-stick"><span class="bm-stick-base"></span><img src="img/bme-smores/thumb-r.png" alt="Cartoony right thumbstick moving in a circle"></div><figcaption>Right thumbstick</figcaption></figure>
+        </div>
+        <div class="bm-grp" style="margin-top:clamp(36px,4vw,64px)"><h3 style="text-align:center">Cursor hands</h3>
+          <div class="bm-hands">
+            <figure><img class="bm-sh" style="--h:267.85" src="img/bme-smores/hand-open.svg" alt="Cartoon open hand cursor"><figcaption>Open</figcaption></figure>
+            <figure><img class="bm-sh" style="--h:271.53" src="img/bme-smores/hand-point.svg" alt="Cartoon pointing hand cursor"><figcaption>Pointing</figcaption></figure>
+            <figure><img class="bm-sh" style="--h:201.84" src="img/bme-smores/hand-closed.svg" alt="Cartoon closed hand cursor"><figcaption>Closed</figcaption></figure>
+          </div>
+          <p class="bm-try">Move your mouse around this box to try the hands: point at a button, or click and hold to grab.</p>
+        </div>
+      </div>
+      <div class="bm-world bm-world-hands bm-world-flower" id="bm-flower" data-reveal style="--d:.1s">
+        <h3 class="bm-wt">Flower Arranging</h3>
+        <p class="bm-base-intro">The flower arranging buttons started out soft and hand-lettered, in warm cream and brown. To make the UI diegetic, I switched to a new style that looks like it’s engraved into a wooden stool, so the controls feel like part of the scene instead of sitting on top of it.</p>
+        <p class="bm-sub" style="margin-top:0;margin-bottom:20px">First version</p>
+        <div class="bm-btns">
+          <div class="bm-grp"><h3>Xbox</h3><div class="bm-row"><img src="img/bme-flower/y.png" alt="Y button"><img src="img/bme-flower/x.png" alt="X button"><img src="img/bme-flower/b.png" alt="B button"><img src="img/bme-flower/a.png" alt="A button"></div></div>
+          <div class="bm-grp"><h3>PlayStation</h3><div class="bm-row"><img src="img/bme-flower/tri.png" alt="Triangle button"><img src="img/bme-flower/circle.png" alt="Circle button"><img src="img/bme-flower/square.png" alt="Square button"><img src="img/bme-flower/cross.png" alt="Cross button"></div></div>
+          <div class="bm-grp bm-grp-wide"><h3>Bumpers and triggers</h3><div class="bm-row"><img src="img/bme-flower/l1.png" alt="L1"><img src="img/bme-flower/r1.png" alt="R1"><img src="img/bme-flower/l2.png" alt="L2"><img src="img/bme-flower/r2.png" alt="R2"><img src="img/bme-flower/lb.png" alt="LB"><img src="img/bme-flower/rb.png" alt="RB"><img src="img/bme-flower/lt.png" alt="LT"><img src="img/bme-flower/rt.png" alt="RT"></div></div>
+          <div class="bm-grp"><h3>D-pad</h3><div class="bm-row"><img src="img/bme-flower/dpad-up.png" alt="D-pad up"><img src="img/bme-flower/dpad-right.png" alt="D-pad right"><img src="img/bme-flower/dpad-down.png" alt="D-pad down"><img src="img/bme-flower/dpad-left.png" alt="D-pad left"></div></div>
+          <div class="bm-grp"><h3>Sticks and menu</h3><div class="bm-row"><img src="img/bme-flower/ls.png" alt="Left stick"><img src="img/bme-flower/rs.png" alt="Right stick"><img src="img/bme-flower/ls-press.png" alt="Press left stick"><img src="img/bme-flower/rs-press.png" alt="Press right stick"><img src="img/bme-flower/menu.png" alt="Menu button"></div></div>
+        </div>
+        <div class="bm-sticks">
+          <figure><div class="bm-stick" style="--disc:#7d6450"><span class="bm-stick-base"></span><img src="img/bme-flower/stick-l.png" alt="Hand-lettered left stick with direction arrows moving in a circle"></div><figcaption>Left stick</figcaption></figure>
+          <figure><div class="bm-stick" style="--disc:#7d6450"><span class="bm-stick-base"></span><img src="img/bme-flower/stick-r.png" alt="Hand-lettered right stick with direction arrows moving in a circle"></div><figcaption>Right stick</figcaption></figure>
+          <figure><div class="bm-stick" style="--disc:#7d6450"><span class="bm-stick-base"></span><img src="img/bme-flower/thumb-l.png" alt="Hand-lettered left thumbstick moving in a circle"></div><figcaption>Left thumbstick</figcaption></figure>
+          <figure><div class="bm-stick" style="--disc:#7d6450"><span class="bm-stick-base"></span><img src="img/bme-flower/thumb-r.png" alt="Hand-lettered right thumbstick moving in a circle"></div><figcaption>Right thumbstick</figcaption></figure>
+        </div>
+        <p class="bm-sub">Final version</p>
+        <div class="bm-wood">
+          <div class="bm-eng-row"><img style="--w:134" src="img/bme-flower/eng-a.png" alt="Engraved A button"><img style="--w:135" src="img/bme-flower/eng-lb.png" alt="Engraved LB"><img style="--w:135" src="img/bme-flower/eng-rb.png" alt="Engraved RB"><img style="--w:128" src="img/bme-flower/eng-lt.png" alt="Engraved LT"><img style="--w:128" src="img/bme-flower/eng-rt.png" alt="Engraved RT"></div>
+          <figure style="margin:0"><div class="bm-eng-stick" role="img" aria-label="Engraved left stick moving in a circle"></div><figcaption>Left stick</figcaption></figure>
+        </div>
+        <p class="bm-base-intro" style="margin:clamp(20px,2.4vw,32px) auto 0">To make the UI part of the scene instead of an overlay, we decided to engrave the controls right into a wooden stool in the flower arranging world. Before landing on the stool, the plan was to show the UI on a scroll, but we moved away from that idea in favor of something built into the furniture the player is already looking at.</p>
+        <div class="bm-grp" style="margin-top:clamp(36px,4vw,64px)"><h3 style="text-align:center">Cursor hands</h3>
+          <div class="bm-hands">
+            <figure><img class="bm-fh" style="--h:731" src="img/bme-flower/hand-open.png" alt="Open hand cursor with a vine and flowers around the wrist"><figcaption>Open</figcaption></figure>
+            <figure><img class="bm-fh" style="--h:696" src="img/bme-flower/hand-point.png" alt="Pointing hand cursor with a vine and flowers around the wrist"><figcaption>Pointing</figcaption></figure>
+            <figure><img class="bm-fh" style="--h:456" src="img/bme-flower/hand-closed.png" alt="Closed hand cursor with a vine and flowers around the wrist"><figcaption>Closed</figcaption></figure>
+          </div>
+          <p class="bm-try">Move your mouse around this box to try the hands: point at a button, or click and hold to grab.</p>
+        </div>
+      </div>
+      <div class="bm-world" id="bm-dog" data-reveal style="--d:.1s">
+        <h3 class="bm-wt">Dog + Bee Chase</h3>
+        <p class="bm-base-intro">Dog + Bee Chase is a pixel game inspired by the dinosaur game that pops up in Chrome when your internet goes out, where you jump over cacti to keep running. Its buttons are built out of pixels too, with chunky stepped edges and the same gray tones, so they feel like they came straight from that retro world.</p>
+        <div class="bm-btns">
+          <div class="bm-grp"><h3>Xbox</h3><div class="bm-row bm-px"><img src="img/bme-dog/y.png" alt="Y button"><img src="img/bme-dog/x.png" alt="X button"><img src="img/bme-dog/b.png" alt="B button"><img src="img/bme-dog/a.png" alt="A button"></div></div>
+          <div class="bm-grp"><h3>PlayStation</h3><div class="bm-row bm-px"><img src="img/bme-dog/tri.png" alt="Triangle button"><img src="img/bme-dog/circle.png" alt="Circle button"><img src="img/bme-dog/square.png" alt="Square button"><img src="img/bme-dog/cross.png" alt="Cross button"></div></div>
+          <div class="bm-grp bm-grp-wide"><h3>Bumpers and triggers</h3><div class="bm-row bm-px"><img src="img/bme-dog/l1.png" alt="L1"><img src="img/bme-dog/r1.png" alt="R1"><img src="img/bme-dog/l2.png" alt="L2"><img src="img/bme-dog/r2.png" alt="R2"><img src="img/bme-dog/lb.png" alt="LB"><img src="img/bme-dog/rb.png" alt="RB"><img src="img/bme-dog/lt.png" alt="LT"><img src="img/bme-dog/rt.png" alt="RT"></div></div>
+          <div class="bm-grp"><h3>D-pad</h3><div class="bm-row bm-px"><img src="img/bme-dog/dpad-up.png" alt="D-pad up"><img src="img/bme-dog/dpad-right.png" alt="D-pad right"><img src="img/bme-dog/dpad-down.png" alt="D-pad down"><img src="img/bme-dog/dpad-left.png" alt="D-pad left"></div></div>
+          <div class="bm-grp"><h3>Sticks and menu</h3><div class="bm-row bm-px"><img src="img/bme-dog/ls.png" alt="Left stick"><img src="img/bme-dog/rs.png" alt="Right stick"><img src="img/bme-dog/ls-press.png" alt="Press left stick"><img src="img/bme-dog/rs-press.png" alt="Press right stick"><img src="img/bme-dog/menu.png" alt="Menu button"></div></div>
+        </div>
+        <div class="bm-sticks">
+          <figure><div class="bm-stick bm-px-stick" style="--base:url(img/bme-dog/stick-l-base.png)"><span class="bm-stick-base"></span><img src="img/bme-dog/stick-l.png" alt="Pixel left stick with direction arrows moving in a circle"></div><figcaption>Left stick</figcaption></figure>
+          <figure><div class="bm-stick bm-px-stick" style="--base:url(img/bme-dog/stick-r-base.png)"><span class="bm-stick-base"></span><img src="img/bme-dog/stick-r.png" alt="Pixel right stick with direction arrows moving in a circle"></div><figcaption>Right stick</figcaption></figure>
+          <figure><div class="bm-stick bm-px-stick" style="--base:url(img/bme-dog/thumb-l-base.png)"><span class="bm-stick-base"></span><img src="img/bme-dog/thumb-l.png" alt="Pixel left thumbstick moving in a circle"></div><figcaption>Left thumbstick</figcaption></figure>
+          <figure><div class="bm-stick bm-px-stick" style="--base:url(img/bme-dog/thumb-r-base.png)"><span class="bm-stick-base"></span><img src="img/bme-dog/thumb-r.png" alt="Pixel right thumbstick moving in a circle"></div><figcaption>Right thumbstick</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bm-count" aria-labelledby="bm-count-title">
+    <div class="bm-count-in" data-reveal>
+      <h2 id="bm-count-title">3, 2, 1: The Portal Countdown</h2>
+      <p class="bm-base-intro">Before players step through the portal into a new world, a short countdown gives them a moment to get ready. A thin ring draws itself around the numbers as they count down from 3 to 1, closing into a full circle right before the jump, so players can see exactly when the transition will happen.</p>
+      <div class="bm-count-stage"><div class="bm-count-anim" role="img" aria-label="Animated countdown from 3 to 1 with a ring closing around the numbers"></div></div>
+    </div>
+  </section>
+  <section class="bm-count" aria-labelledby="bm-menu-title">
+    <div class="bm-count-in" data-reveal>
+      <h2 id="bm-menu-title">Choose Your Path: The Main Menu</h2>
+      <p class="bm-base-intro">The main menu sits inside the world instead of on a flat screen. The title and options for Audio, Accessibility, and Credits float on a frosted glass panel over the ocean, while the portal itself is the Begin button. When players select Begin, the camera dives straight into the portal, so starting the game feels like the first step of the journey.</p>
+      <p class="bm-base-intro">We wanted the menus to have a simple, clean glassmorphic look. Figma’s glass effect wouldn’t export into Unreal, so Lauren, our project lead, programmed the glass panel herself to match my design.</p>
+      <video class="bm-menu-vid" src="img/bme-mainmenu.mp4" poster="img/bme-mainmenu-poster.jpg" autoplay muted loop playsinline aria-label="Main menu: the player moves through the options, then selects Begin and dives into the portal"></video>
+      <div class="bm-opt">
+        <div class="bm-opt-txt">
+          <p class="bm-sub">Options menu</p>
+          <p>The main menu first had separate Audio and Accessibility buttons. To keep things simple, I combined them into one Options menu, so players only have one place to look for every setting.</p>
+          <p>Audio settings use sliders for master volume, music, and sound effects. Accessibility settings are simple on/off checkboxes for subtitles, colorblind-friendly colors, high contrast, reduced flashing, reduced motion, and hold or toggle controls. Every row is large and evenly spaced, so it’s easy to move through with a controller and read from across the room.</p>
+        </div>
+        <img src="img/bme-options.webp" width="1357" height="3131" alt="Options menu with Audio sliders for Master, Music, and Sound Effects, and Accessibility checkboxes for Subtitles, Colorblind-Friendly, High Contrast, Reduce Flashing, Reduced Motion, and Hold / Toggle Controls" loading="lazy">
+      </div>
+      <div class="bm-opt bm-opt-rev">
+        <img class="bm-pause-img" src="img/bme-pause.webp" width="1357" height="1355" alt="Pause menu with Resume highlighted, Options, and End Experience, plus A Select and B Resume button prompts" loading="lazy">
+        <div class="bm-opt-txt">
+          <p class="bm-sub">Pause menu</p>
+          <p>The pause menu keeps the same clean glass look with just three choices: Resume, Options, and End Experience. The selected option lifts up into a soft raised button, so players can always tell where they are when moving with a controller.</p>
+          <p>Button prompts in the corner show that A selects and B resumes, so players never have to guess which button to press. Pausing also pauses the player’s hidden lifespan, so stepping away doesn’t cost them any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bm-count" aria-labelledby="bm-rc-title">
+    <div class="bm-count-in" data-reveal>
+      <h2 id="bm-rc-title">A Record of What Passed: The Receipt</h2>
+      <div class="bm-opt bm-opt-rev" style="margin-top:clamp(24px,3vw,40px)">
+        <img class="bm-rc-img" src="img/bme-receipt.webp" width="548" height="1462" alt="Before My Eyes receipt titled A Record of What Passed, listing universes visited, time lived, total leaps, lingered longest, and a moment to remember, with a tear-off studio copy observation slip below" loading="lazy">
+        <div class="bm-opt-txt">
+          <p>At the Clark Game Expo, every player walked away with a receipt, a small record of their run through Before My Eyes. It turned out to be one of the biggest hits of our booth.</p>
+          <p class="bm-sub" style="margin-top:1.6em">The player’s copy</p>
+          <p>The top half belongs to the player. It lists the universes they visited, how long they lived, how many times they leapt between worlds, where they lingered longest, and space for a moment to remember. Since no two lifespans are the same, every receipt tells a different story.</p>
+          <p class="bm-sub" style="margin-top:1.6em">The studio copy</p>
+          <p>Below the tear line is an observation slip that our team kept. While watching someone play, we noted whether they felt delight, understood what to do without help, figured out how to leap, needed verbal help, and what confused them most. This turned every playthrough into playtesting data we could use to improve the game.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bm-count" aria-labelledby="bm-tr-title">
+    <div class="bm-count-in" data-reveal>
+      <h2 id="bm-tr-title">Watch the Trailer</h2>
+      <p class="bm-base-intro">At the end of each semester, every game studio at Clark University showcases its game to the others, so our teammate Lin Nguyen made this trailer for our showcase. It shows the portal hub and the worlds in motion, from flower arranging to roasting s’mores to Dog&nbsp;+&nbsp;Bee Chase.</p>
+      <video class="bm-menu-vid" style="aspect-ratio:16/9" src="img/bme-trailer.mp4" poster="img/bme-trailer-poster.jpg" controls playsinline preload="metadata" aria-label="Before My Eyes trailer"></video>
+    </div>
+  </section>
+  <section class="bm-close" aria-labelledby="bm-close-title">
+    <div class="bm-close-in" data-reveal>
+      <h2 id="bm-close-title">After the Flash: What I Learned</h2>
+      <p>Designing for Before My Eyes taught me how to build one UI system that can change its look without changing how it works. Starting from a shared set of baseline buttons let every universe have its own personality, from cartoony s’mores to an engraved wooden stool to chunky pixels, while players never had to relearn the controls.</p>
+      <p>Making the UI diegetic and designing without a tutorial pushed me to think about how players read a scene at a glance, from across the room, with a controller in their hands. Working in a cross-functional team also showed me how much design depends on collaboration, like when Figma’s glass effect wouldn’t export and Lauren built it in Unreal instead. At the Clark Game Expo, the receipt showed me that a small, thoughtful touch can become the part of a game people remember most.</p>
+      <p>The game isn’t finished yet. We have one more semester, through May 2027, and we’re planning to add four more universes. We’ll also be showing Before My Eyes at PAX East. Each new world will get its own button style built on the same baseline system, and we’ll use what we learned from the observation slips to make the experience even easier to understand.</p>
+    </div>
+  </section>
+  <a class="bm-home" href="index.html#work">Back to the portfolio</a>
+</main>
+<script>
+(function () {
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+    else io.observe(el);
+  });
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll('.bm-world-hands').forEach(function (el) {
+    el.addEventListener('pointerdown', function () { el.classList.add('grab'); });
+    window.addEventListener('pointerup', function () { el.classList.remove('grab'); });
+    el.addEventListener('pointerleave', function () { el.classList.remove('grab'); });
+  });
+})();
+</script>
+</body>
+</html>
