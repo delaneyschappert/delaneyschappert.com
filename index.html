@@ -37,6 +37,10 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 #rec:focus-visible{outline:3px solid #E0533F;outline-offset:6px}
 .next{position:absolute;right:48px;bottom:44px;display:flex;align-items:center;gap:14px;text-decoration:none;color:#F4EEE6}
 .next:hover{color:#fff}
+.name-link{color:inherit;text-decoration:none;cursor:pointer;transition:color .2s ease}
+.name-link:hover,.name-link:focus-visible{color:#E0533F;outline:none}
+.next.next-light{color:#1F1F1F}
+.next.next-light:hover{color:#000}
 </style>
 <section class="wrap" id="top" data-h="900" style="background:#111010">
 <div class="stage" id="heroStage" style="height:900px;color:#F4EEE6">
@@ -59,7 +63,7 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
     <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#E0533F">
       <span style="width:10px;height:10px;border-radius:50%;background:#E0533F;animation:pulse 3s ease-in-out infinite"></span>Now playing
     </div>
-    <h1 class="disp" style="margin:0;font-size:120px;line-height:.9;letter-spacing:-4px">Delaney<br>Schappert</h1>
+    <h1 class="disp" style="margin:0;font-size:120px;line-height:.9;letter-spacing:-4px"><a class="name-link" href="#about" title="About me">Delaney<br>Schappert</a></h1>
     <p style="margin:0;font-size:20px;color:#A9A39A">UX/UI designer turning ideas into engaging digital products.</p>
   </div>
   <a class="next" href="#work">
@@ -86,7 +90,8 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 #shelf .sl.on{transform:scale(1.1);z-index:10}
 .sl.on .r{transform:translateY(-170px) scale(1.06)}
 .sl.on .info{opacity:1;transform:none}
-#sleeves{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:720px 500px;transform:translateY(-60px) scale(1.22)}
+#sleeves{pointer-events:none;position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:720px 500px;transform:translateY(-60px) scale(1.22)}
+#sleeves .sl{pointer-events:auto}
 #dim{position:absolute;inset:-4000px;background:rgba(20,16,12,.6);opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:5}
 #shelf.any #dim{opacity:1}
 </style>
@@ -96,7 +101,38 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
     <div style="font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#5E5A54">Side A · 3 tracks</div>
     <h2 class="disp" style="margin:0;font-size:56px;letter-spacing:-2px">Case studies</h2>
   </div>
+  <a class="next next-light" href="#about">
+    <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+      <span style="font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#5E5A54">Up next</span>
+      <span style="font-size:16px;font-weight:500">About me</span>
+    </span>
+    <span style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;box-sizing:border-box;border-radius:50%;border:1.5px solid currentColor">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </span>
+  </a>
   <div id="sleeves"><div id="dim" aria-hidden="true"></div><div id="sleeve-row"></div></div>
+</div>
+</section>
+
+<!-- 2b · About me -->
+<style>
+#about .ab-link{color:#F4EEE6;text-decoration:underline transparent;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s ease,color .2s ease}
+#about .ab-link:hover,#about .ab-link:focus-visible{text-decoration-color:#E0533F;outline:none}
+</style>
+<section class="wrap" id="about" data-h="900" style="background:#111010">
+<div class="stage" style="height:900px;color:#F4EEE6;overflow:hidden">
+  <div style="position:absolute;left:80px;top:72px;display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#A9A39A">Side B · Liner notes</div>
+    <h2 class="disp" style="margin:0;font-size:56px;letter-spacing:-2px">About me</h2>
+  </div>
+  <div style="position:absolute;left:80px;top:280px;width:780px">
+    <p class="disp" style="margin:0 0 24px;font-size:44px;letter-spacing:-1px">Hello!</p>
+    <p style="margin:0;font-size:22px;line-height:1.6;font-weight:300;color:#D8D2C8">I’m a student-athlete at Clark University studying Interactive Media with a track in UI/UX design and a minor in Marketing. I’m passionate about crafting intuitive, creative digital experiences that feel functional and engaging. I’m from SoCal and love exploring new places, trying new things, and collecting little moments along the way, whether that’s finding a new matcha spot, digging through record stores, watching movies, or discovering somewhere new.</p>
+    <div style="display:flex;gap:36px;margin-top:40px;font-size:18px;font-weight:500">
+      <a class="ab-link" href="mailto:delaneyschappert@gmail.com">delaneyschappert@gmail.com</a>
+      <a class="ab-link" href="https://www.linkedin.com/in/delaney-schappert-99260b3a9/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -179,6 +215,8 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
       hs.style.width = W + 'px';
       hs.style.setProperty('--x', '0px');
       document.getElementById('heroText').style.left = (660 + (W - 1440) * 0.5) + 'px';
+      const nb = document.querySelector('#work .next-light');
+      if (nb) nb.style.right = (48 - (W - 1440) / 2) + 'px';
     }
     // gallery: stretch to the full screen width and spread pieces out proportionally
     const gs = document.getElementById('galStage'), gH = 1000;
