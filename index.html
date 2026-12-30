@@ -54,7 +54,9 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
           <defs><path id="nameArc" d="M 52,180 A 128,128 0 0,1 308,180"></path></defs>
           <text fill="#FFFFFF" text-anchor="middle" style="font:800 18px 'Bricolage Grotesque',sans-serif;letter-spacing:3px"><textPath href="#nameArc" startOffset="50%">DELANEY SCHAPPERT</textPath></text>
         </svg>
-        <div style="position:absolute;bottom:52px;left:0;right:0;text-align:center;font:700 13px 'DM Sans',sans-serif;letter-spacing:3px;color:#fff">PORTFOLIO</div>
+        <div style="position:absolute;bottom:62px;left:0;right:0;text-align:center;font:700 13px 'DM Sans',sans-serif;letter-spacing:3px;color:#fff">PORTFOLIO</div>
+        <div id="label-year" style="position:absolute;bottom:42px;left:0;right:0;text-align:center;font:500 11px 'DM Sans',sans-serif;letter-spacing:3px;color:rgba(255,255,255,.75)">2026</div>
+        <script>document.getElementById('label-year').textContent = new Date().getFullYear();</script>
       </div>
     </div>
     <div class="sheen" style="position:absolute;inset:0;border-radius:50%;pointer-events:none"></div>
