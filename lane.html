@@ -161,6 +161,30 @@ header.nav, #lane .cs-back, #lane .cs-tabs{display:none !important}
 .hp-schedule .hp-plus-thin { position: absolute; left: 82.88%; top: 28.50%; width: 9.95%; height: auto; aspect-ratio: 1; }
 /* Close-up of the schedule + button: big on the left (top and bottom faded), text on the right */
 @media (min-width: 701px) { #lane .plus-close { width: 100vw; margin-left: calc(50% - 50vw); } }
+/* User research survey (from the earlier Lane case study) */
+.lr { width: 86cqw; max-width: 1200px; margin: 0 auto; padding: clamp(40px, 5cqw, 88px) 0 clamp(24px, 3cqw, 48px); }
+.lr-head { text-align: center; margin-bottom: clamp(28px, 3.5cqw, 56px); }
+#lane .lr-head h2.cs-title { text-align: center; }
+.lr-head .cs-body { max-width: 760px; margin: 0 auto; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif !important; color: #8a9099 !important; }
+.lr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5cqw, 88px); align-items: start; }
+.lr-solo { width: min(100%, 640px); margin: clamp(40px, 4.5cqw, 72px) auto 0; }
+.lr-col { display: grid; gap: clamp(32px, 3.5cqw, 56px); }
+.lr-q { margin: 0 0 clamp(14px, 1.6cqw, 24px); font: 400 clamp(14px, 1.15vw, 18px)/1.3 Inter, system-ui, sans-serif; letter-spacing: .28px; text-transform: uppercase; color: #00592e; text-wrap: pretty; }
+.lr-q span { display: block; margin-bottom: 6px; font: 400 clamp(12px, 0.95vw, 15px)/1.3 Inter, system-ui, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: #8a9099; }
+.lr-pie-row { display: flex; align-items: center; gap: clamp(20px, 2.6cqw, 40px); flex-wrap: wrap; }
+.lr-pie { flex: none; width: clamp(150px, 17cqw, 260px); aspect-ratio: 1; border-radius: 50%; }
+.lr-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font: 300 clamp(15px, 1.1vw, 17px)/1.4 Inter, system-ui, sans-serif; color: #8a9099; }
+.lr-legend li { display: flex; align-items: center; gap: 12px; }
+.lr-legend i { width: 24px; height: 16px; border-radius: 3px; flex: none; }
+.lr-bars { display: grid; grid-template-columns: max-content minmax(60px, 1fr) 3.2em; column-gap: clamp(12px, 1.4cqw, 20px); row-gap: clamp(10px, 1.2cqw, 16px); align-items: center; }
+.lr-bl { font: 300 clamp(15px, 1.1vw, 17px)/1.4 Inter, system-ui, sans-serif; color: #8a9099; }
+.lr-bt { height: 14px; border-radius: 7px; background: #ebf2ee; overflow: hidden; }
+.lr-bf { display: block; height: 100%; width: var(--w); border-radius: 7px; background: #00592e; transform-origin: left; }
+.js-reveal .lr-col .lr-bf { transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1) .3s; }
+.js-reveal .lr-col.in .lr-bf { transform: scaleX(1); }
+.lr-bv { font: 400 clamp(14px, 1.05vw, 16px)/1 Inter, system-ui, sans-serif; color: #00592e; text-align: right; }
+@media (max-width: 860px) { .lr-grid { grid-template-columns: minmax(0, 1fr); } .lr-bars { grid-template-columns: minmax(0, 1.2fr) minmax(60px, 1fr) 3em; } }
+@media (prefers-reduced-motion: reduce) { .js-reveal .lr-col .lr-bf { transform: none; transition: none; } }
 .plus-close { padding: clamp(24px, 4cqw, 64px) 0 clamp(32px, 5cqw, 80px); }
 .pc-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5cqw; align-items: center; width: 86cqw; max-width: 1500px; margin: 0 auto; }
 .pc-art { position: relative; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%); }
@@ -418,6 +442,29 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
           </div>
         </div>
       </div>
+      <section class="cs-sec lr" aria-labelledby="lr-title">
+        <div class="lr-head">
+          <h2 class="cs-title" id="lr-title">Film Study: Surveying 50+ Athletes</h2>
+          <p class="cs-body">To make sure Lane solved real problems, I surveyed 50+ college athletes at Clark University about how they keep track of training, wellness, and their schedules. These three questions were the most important ones I looked at.</p>
+        </div>
+        <div class="lr-grid">
+          <div class="lr-col"><div>
+              <p class="lr-q"><span>Question 1</span>How do you currently track your training &amp; wellness?</p>
+              <div class="lr-pie-row">
+                <div class="lr-pie" role="img" aria-label="Pie chart: manual tracking 35%, team group chats 30%, mobile fitness apps 20%, don't track 10%, calendar reminders 5%" style="background:conic-gradient(#00592e 0 35%, #1a9e57 35% 65%, #6fc28f 65% 85%, #a3d7b8 85% 95%, #cfe9da 95% 100%)"></div>
+                <ul class="lr-legend"><li><i style="background:#00592e"></i>Manual tracking — 35%</li><li><i style="background:#1a9e57"></i>Team group chats — 30%</li><li><i style="background:#6fc28f"></i>Mobile fitness apps — 20%</li><li><i style="background:#a3d7b8"></i>Don’t track — 10%</li><li><i style="background:#cfe9da"></i>Calendar reminders — 5%</li></ul>
+              </div>
+          </div></div>
+          <div class="lr-col"><div>
+              <p class="lr-q"><span>Question 2</span>Which features would be most useful in an athlete management app?</p>
+              <div class="lr-bars"><span class="lr-bl">Workout tracking</span><span class="lr-bt"><span class="lr-bf" style="--w:78%"></span></span><span class="lr-bv">78%</span><span class="lr-bl">Progress statistics</span><span class="lr-bt"><span class="lr-bf" style="--w:71%"></span></span><span class="lr-bv">71%</span><span class="lr-bl">Team calendar</span><span class="lr-bt"><span class="lr-bf" style="--w:70%"></span></span><span class="lr-bv">70%</span><span class="lr-bl">Recovery tracking</span><span class="lr-bt"><span class="lr-bf" style="--w:62%"></span></span><span class="lr-bv">62%</span><span class="lr-bl">Workout ideas</span><span class="lr-bt"><span class="lr-bf" style="--w:55%"></span></span><span class="lr-bv">55%</span><span class="lr-bl">Nutrition tracking</span><span class="lr-bt"><span class="lr-bf" style="--w:48%"></span></span><span class="lr-bv">48%</span></div>
+          </div></div>
+        </div>
+        <div class="lr-col lr-solo"><div>
+              <p class="lr-q"><span>Question 3</span>Biggest challenges managing an athletic schedule?</p>
+              <div class="lr-bars"><span class="lr-bl">Finding time for recovery/nutrition</span><span class="lr-bt"><span class="lr-bf" style="--w:35%"></span></span><span class="lr-bv">35%</span><span class="lr-bl">Keeping track of schedules</span><span class="lr-bt"><span class="lr-bf" style="--w:30%"></span></span><span class="lr-bv">30%</span><span class="lr-bl">Staying consistent with workouts</span><span class="lr-bt"><span class="lr-bf" style="--w:20%"></span></span><span class="lr-bv">20%</span><span class="lr-bl">Communicating with coaches/team</span><span class="lr-bt"><span class="lr-bf" style="--w:15%"></span></span><span class="lr-bv">15%</span></div>
+        </div></div>
+      </section>
       <section class="cs-sec plus-close" aria-label="Close-up of the add button">
         <div class="pc-row">
           <div class="pc-art">
@@ -494,7 +541,7 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
   var groups = [
     ['.cs-hero .hero-logo', 0], ['.cs-hero .hero-desc', .12],
     ['.cs-hero .hp-team', .2], ['.cs-hero .hp-home', .3], ['.cs-hero .hp-schedule', .4],
-    ['.lane-hero-by', .1], ['.cp-right', 0], ['.cp-left', 0], ['.hifi-title', 0], ['.hifi-grid > .phone, .hifi-grid > .shot', 0, .1], ['.hifi-bars', .3], ['.lowfi-toggle', 0], ['.pc-art', 0], ['.pc-text', .15], ['.as-phone', 0, .12], ['.ss-intro', 0], ['.comp-block', 0], ['.ss-slot', 0], ['.ss-text', .15], ['.ai-slot', 0], ['.as-arrow', .1]
+    ['.lane-hero-by', .1], ['.cp-right', 0], ['.cp-left', 0], ['.hifi-title', 0], ['.hifi-grid > .phone, .hifi-grid > .shot', 0, .1], ['.hifi-bars', .3], ['.lowfi-toggle', 0], ['.lr-head', 0], ['.lr-col', 0, .15], ['.pc-art', 0], ['.pc-text', .15], ['.as-phone', 0, .12], ['.ss-intro', 0], ['.comp-block', 0], ['.ss-slot', 0], ['.ss-text', .15], ['.ai-slot', 0], ['.as-arrow', .1]
   ];
   var els = [];
   groups.forEach(function (g) {
