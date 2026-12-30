@@ -179,6 +179,13 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 .bm-cur-warm .w-flower-open { cursor: url(img/bme-flower/cursor-open.png) 12 0, auto; }
 .bm-cur-warm .w-flower-point { cursor: url(img/bme-flower/cursor-point.png) 3 0, auto; }
 .bm-cur-warm .w-flower-closed { cursor: url(img/bme-flower/cursor-closed.png) 19 12, auto; }
+/* Phones: center all case study text */
+@media (max-width: 700px) {
+  .bm-desc, .bm-by-row, .bm-box, .bm-grp h3, .bm-opt-txt, .bm-opt-txt .bm-sub, .bm-sticks figcaption, .bm-hands figcaption { text-align: center; }
+  .bm-box ul { list-style: none; padding-left: 0; }
+  .bm-box li + li { margin-top: 1em; }
+  .bm-grp .bm-row { justify-content: center; }
+}
 </style>
 </head>
 <body>

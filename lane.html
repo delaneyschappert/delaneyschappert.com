@@ -376,6 +376,16 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
 @media (prefers-reduced-motion: reduce) { .tp-phone.playing .tp-menu { animation: none; } }
 
 #lane .prob-tag { margin: 0 0 6px; font: 400 clamp(12px, 0.95vw, 15px)/1.3 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; color: #8a9099; }
+/* Phones: center all case study text */
+@media (max-width: 700px) {
+  #lane .cs-hero .hero-desc, #lane .lane-hero-by, #lane .cp-right, #lane .cp-left, #lane #cs-panel-overview .cp-item h2.cs-title, #lane #cs-panel-overview .cp-item p.cs-body, #lane #cs-panel-overview .cp-item ul.cs-body li, #lane .lr-q, #lane .pc-text, #lane .pc-text h2.cs-title, #lane .ss-text, #lane .ss-text h2.cs-title { text-align: center !important; }
+  #lane .cs-hero .hero-logo { margin-left: auto !important; margin-right: auto !important; }
+  #lane .lane-hero-by > div { flex: 1 1 0; }
+  #lane #cs-panel-overview ul.cs-list { list-style: none; padding-left: 0 !important; margin-left: 0 !important; }
+  #lane #cs-panel-overview ul.cs-list li + li { margin-top: 1em !important; }
+  #lane .lr-pie-row { flex-direction: column; }
+  #lane .ai-badge { margin-left: auto; margin-right: auto; }
+}
 </style>
 </head>
 <body>
@@ -825,6 +835,7 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
   function start() {
     draw();
     if ('ResizeObserver' in window) new ResizeObserver(draw).observe(sec); else addEventListener('resize', draw);
+    sec.addEventListener('transitionend', draw); // re-measure once the screens finish sliding in
     svg.classList.add('drawn'); line.style.strokeDashoffset = 0; return; // no draw-in animation: the arrow is always shown
     head.style.opacity = 0;
     new IntersectionObserver(function (es, io) {
