@@ -160,6 +160,9 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 .js-reveal [data-reveal] { opacity: 0; }
 .js-reveal [data-reveal].in { animation: revealUp .8s cubic-bezier(.22,.8,.3,1) both; animation-delay: var(--d, 0s); }
 @media (prefers-reduced-motion: reduce) { .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; } }
+@media (max-width: 960px) { .bm-worlds-in, .bm-count-in { width: 100%; } }
+@media (max-width: 760px) { .bm-world { padding: 0; background: none; box-shadow: none; border-radius: 0; margin-top: 64px; } }
+@media (hover: none) { .bm-try { display: none; } }
 </style>
 </head>
 <body>
