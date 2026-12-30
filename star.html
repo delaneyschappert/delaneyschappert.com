@@ -229,6 +229,15 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
   .st-box ul { list-style: none; padding-left: 0; }
   .st-box li + li { margin-top: 1em; }
 }
+/* Phones: text runs the width of the page; the pictures between it keep their size */
+@media (max-width: 700px) {
+  .st-aud-in, .st-gp-in, .st-shop-in, .st-resp-in { width: 100%; }
+  .st-gp-phones, .st-gp-puff, .st-museum-stage, .st-shop-phone, .st-resp-row { width: 62.25vw; margin-left: auto; margin-right: auto; }
+  .st-shop-phone { max-width: 260px; }
+  .st-museum { width: 100%; }
+  .st-ov { padding-left: 14px; padding-right: 14px; }
+  .st-box { padding-left: 18px; padding-right: 18px; }
+}
 </style>
 </head>
 <body>
