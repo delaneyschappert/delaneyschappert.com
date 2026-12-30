@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before My Eyes — UX Case Study — Delaney Schappert</title>
+<link rel="preload" as="image" href="img/bme-smores/cursor-open.png">
+<link rel="preload" as="image" href="img/bme-smores/cursor-point.png">
+<link rel="preload" as="image" href="img/bme-smores/cursor-closed.png">
+<link rel="preload" as="image" href="img/bme-flower/cursor-open.png">
+<link rel="preload" as="image" href="img/bme-flower/cursor-point.png">
+<link rel="preload" as="image" href="img/bme-flower/cursor-closed.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -106,9 +112,9 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 .bm-hands img { display: block; height: clamp(80px, 8vw, 120px); width: auto; }
 .bm-hands figcaption, .bm-try { font: 300 13px/1.3 Inter, system-ui, sans-serif; color: #8a9099; }
 .bm-try { text-align: center; margin: 14px 0 0; }
-.bm-world-hands { cursor: url(img/bme-smores/cursor-open.png) 30 6, auto; }
-.bm-world-hands .bm-row img, .bm-world-hands .bm-hands img, .bm-world-hands .bm-stick { cursor: url(img/bme-smores/cursor-point.png) 26 0, pointer; }
-.bm-world-hands.grab, .bm-world-hands.grab * { cursor: url(img/bme-smores/cursor-closed.png) 27 20, grabbing !important; }
+.bm-world-hands:not(.bm-world-flower) { cursor: url(img/bme-smores/cursor-open.png) 30 6, auto; }
+.bm-world-hands:not(.bm-world-flower) .bm-row img, .bm-world-hands:not(.bm-world-flower) .bm-hands img, .bm-world-hands:not(.bm-world-flower) .bm-stick { cursor: url(img/bme-smores/cursor-point.png) 26 0, pointer; }
+.bm-world-hands.grab:not(.bm-world-flower), .bm-world-hands.grab:not(.bm-world-flower) * { cursor: url(img/bme-smores/cursor-closed.png) 27 20, grabbing !important; }
 .bm-world-hands .bm-row img { transition: transform .15s ease; }
 .bm-world-hands .bm-row img:hover { transform: scale(1.08); }
 .bm-sub { margin: clamp(36px, 4vw, 64px) 0 0; text-align: center; font: 500 clamp(14px, 1.15vw, 17px)/1.3 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
@@ -164,9 +170,20 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 @media (max-width: 760px) { .bm-world { padding: 0; background: none; box-shadow: none; border-radius: 0; margin-top: 64px; } }
 @media (hover: none) { .bm-try { display: none; } }
 #bm-dog.bm-world { background: none; box-shadow: none; border-radius: 0; padding-left: 0; padding-right: 0; }
+/* warm up the grab cursors so the first click already shows the right hand at full size */
+.bm-cur-warm { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.bm-cur-warm i { display: block; width: 1px; height: 1px; }
+.bm-cur-warm .w-smores-open { cursor: url(img/bme-smores/cursor-open.png) 30 6, auto; }
+.bm-cur-warm .w-smores-point { cursor: url(img/bme-smores/cursor-point.png) 26 0, auto; }
+.bm-cur-warm .w-smores-closed { cursor: url(img/bme-smores/cursor-closed.png) 27 20, auto; }
+.bm-cur-warm .w-flower-open { cursor: url(img/bme-flower/cursor-open.png) 12 0, auto; }
+.bm-cur-warm .w-flower-point { cursor: url(img/bme-flower/cursor-point.png) 3 0, auto; }
+.bm-cur-warm .w-flower-closed { cursor: url(img/bme-flower/cursor-closed.png) 19 12, auto; }
 </style>
 </head>
 <body>
+<div class="bm-cur-warm" aria-hidden="true"><i class="w-smores-open"></i><i class="w-smores-point"></i><i class="w-smores-closed"></i><i class="w-flower-open"></i><i class="w-flower-point"></i><i class="w-flower-closed"></i></div>
+
 <a class="lane-back" href="index.html#work" aria-label="Back to portfolio"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H3M9 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <main id="bme">
   <section class="bm-hero" aria-labelledby="bm-title">
