@@ -386,6 +386,20 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
   #lane .lr-pie-row { flex-direction: column; }
   #lane .ai-badge { margin-left: auto; margin-right: auto; }
 }
+/* Phones: no box around Pregame + Problems, and the text runs wider */
+@media (max-width: 700px) {
+  #lane #cs-panel-overview .cs-in { padding-left: 0 !important; padding-right: 0 !important; }
+  #lane #cs-panel-overview .cp-stagger { width: 100% !important; max-width: none !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  #lane #cs-panel-overview, #lane #cs-panel-overview .cs-overview, #lane #cs-panel-overview .cs-in { overflow: visible !important; }
+  #lane .cs-overview .cs-in::before { opacity: 0.4; }
+}
+/* Phones: Workouts & Wellness and Stat Sheet text sits above its screen instead of beside it */
+@media (max-width: 700px) {
+  .ss-list { gap: 56px; }
+  .ss-item { grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: center; }
+  .ss-item .ss-text { order: -1; }
+  .ss-item .ss-slot { width: min(56cqw, 260px); }
+}
 </style>
 </head>
 <body>
@@ -826,7 +840,14 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
     if (!S.width || !A.height) return;
     // straight down: from just under the AI button to just above the Lane AI screen
     var x = B.left - S.left + B.width / 2, y1 = B.bottom - S.top - 0.5, y2 = A.top - S.top - 4;
-    line.setAttribute('d', 'M' + x + ' ' + y1 + ' L' + x + ' ' + y2);
+    var d = 'M' + x + ' ' + y1;
+    if (window.matchMedia && matchMedia('(max-width: 700px)').matches) {
+      // phones: the Profile screen is centered, so step over to the Lane AI screen in the gap above its row
+      var ax = A.left - S.left + A.width / 2, my = sec.querySelector('.ai-row').getBoundingClientRect().top - S.top - 28, r = 12;
+      d += ' L' + x + ' ' + (my - r) + ' Q' + x + ' ' + my + ' ' + (x - r) + ' ' + my + ' L' + (ax + r) + ' ' + my + ' Q' + ax + ' ' + my + ' ' + ax + ' ' + (my + r);
+      x = ax;
+    }
+    line.setAttribute('d', d + ' L' + x + ' ' + y2);
     var L = 9;
     head.setAttribute('d', 'M' + (x - L * 0.75) + ' ' + (y2 - L) + ' L' + x + ' ' + y2 + ' L' + (x + L * 0.75) + ' ' + (y2 - L));
     var len = line.getTotalLength(); line.style.strokeDasharray = len;
