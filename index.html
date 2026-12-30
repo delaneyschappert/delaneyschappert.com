@@ -30,6 +30,44 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
 .js-reveal [data-reveal]:not(.in){opacity:0}
 .js-reveal [data-reveal].in{animation:revealUp .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 </style>
+<style>
+/* ---------- Phone layout (narrow screens): sections flow and stack instead of scaling down ---------- */
+html.mobile{scroll-snap-type:none}
+html.mobile .wrap{height:auto;min-height:100vh;min-height:100svh;overflow:visible}
+html.mobile .stage{position:relative;left:0!important;top:0!important;width:100%!important;height:auto!important;transform:none!important}
+/* landing */
+html.mobile #top{overflow:hidden}
+html.mobile #heroStage{height:100vh!important;height:100svh!important}
+html.mobile #heroStage > div[aria-hidden]{display:none}
+html.mobile #rec{transform-origin:0 0;transform:scale(var(--rk,.4))!important;touch-action:pan-y}
+html.mobile #rec.held{transform:scale(calc(var(--rk,.4) * .985))!important}
+html.mobile #heroText{left:24px!important;right:24px;top:auto!important;bottom:118px;width:auto!important;gap:14px!important}
+html.mobile #heroText > div:first-child{font-size:12px!important;letter-spacing:3px!important}
+html.mobile #heroText h1{font-size:clamp(50px,15.5vw,80px)!important;letter-spacing:-2px!important}
+html.mobile #heroText p{font-size:17px!important;line-height:1.45}
+html.mobile #heroStage .next{right:20px!important;bottom:28px!important}
+/* case studies: stacked */
+html.mobile #shelf{display:flex;flex-direction:column;padding:64px 0 32px}
+html.mobile #shelf > div:first-child{position:static!important;padding:0 24px}
+html.mobile #shelf > div:first-child h2{font-size:44px!important}
+html.mobile #sleeves{position:static!important;width:auto!important;height:auto!important;transform:none!important;pointer-events:auto}
+html.mobile #dim{display:none}
+html.mobile #sleeve-row{display:flex;flex-direction:column;align-items:center;gap:64px;padding:96px 0 8px}
+html.mobile .sl{position:relative!important;left:auto!important;top:auto!important;zoom:1.15;transform:none!important}
+html.mobile .sl .r,html.mobile .sl.on .r{transform:translateY(-34px)!important}
+html.mobile .sl .info{position:relative;left:-20px;top:auto;margin-top:282px;opacity:1;transform:none;width:300px}
+html.mobile .sl{height:auto!important;padding-top:0}
+html.mobile .sl .cv{height:260px;bottom:auto}
+html.mobile .next.next-light{order:3;position:static!important;align-self:flex-end;margin:48px 20px 0;opacity:1!important;pointer-events:auto!important}
+/* about */
+html.mobile #about .stage{padding:64px 24px 72px;box-sizing:border-box}
+html.mobile #about .stage > div{position:static!important;width:auto!important}
+html.mobile #about .stage > div:first-child h2{font-size:44px!important}
+html.mobile #about .stage > div:nth-child(2){margin-top:48px}
+html.mobile #about .stage > div:nth-child(2) > p:first-child{font-size:36px!important}
+html.mobile #about .stage > div:nth-child(2) > p:nth-child(2){font-size:18px!important}
+html.mobile #about .stage > div:nth-child(2) > div{flex-direction:column;gap:14px!important;font-size:17px!important}
+</style>
 </head>
 <body>
 
@@ -206,6 +244,20 @@ body{margin:0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
   // each section fills one screen; its 1440-wide design scales to fit and sits centered
   const fit = () => {
     const vw = document.documentElement.clientWidth, vh = innerHeight;
+    const mobile = vw < 760;
+    document.documentElement.classList.toggle('mobile', mobile);
+    const recEl = document.getElementById('rec');
+    if (mobile) {
+      // phone: record big and centered near the top, everything else flows (see the phone CSS)
+      const D = Math.min(vw * 1.12, vh * 0.56), k = D / 960;
+      recEl.style.setProperty('--rk', k);
+      recEl.style.left = (vw / 2 - 480 * k) + 'px';
+      recEl.style.top = (vh * 0.3 - 480 * k) + 'px';
+      document.getElementById('heroText').style.left = '';
+      const nb = document.querySelector('#work .next-light'); if (nb) nb.style.right = '';
+      return;
+    }
+    recEl.style.left = recEl.style.top = '';
     for (const w of wraps) {
       const H = +w.dataset.h, s = Math.min(vw / 1440, vh / H);
       const st = w.querySelector('.stage').style;
