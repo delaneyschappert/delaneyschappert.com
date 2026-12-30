@@ -235,8 +235,9 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
   .st-gp-phones, .st-gp-puff, .st-museum-stage, .st-shop-phone, .st-resp-row { width: 62.25vw; margin-left: auto; margin-right: auto; }
   .st-shop-phone { max-width: 260px; }
   .st-museum { width: 100%; }
-  .st-ov { padding-left: 14px; padding-right: 14px; }
-  .st-box { padding-left: 18px; padding-right: 18px; }
+  /* no box around Pre-Launch + Problems; the glow behind it is softened since the box no longer mutes it */
+  .st-box { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .st-ov-in::before { opacity: 0.4; }
 }
 </style>
 </head>
