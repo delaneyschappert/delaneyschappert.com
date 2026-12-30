@@ -251,6 +251,7 @@ html.mobile #about .stage > div:nth-child(2) > div{flex-direction:column;gap:14p
   // scale each 1440-wide section to the window
   const wraps = [...document.querySelectorAll('.wrap')];
   // each section fills one screen; its 1440-wide design scales to fit and sits centered
+  let phoneW = 0;
   const fit = () => {
     const vw = document.documentElement.clientWidth, vh = innerHeight;
     const mobile = vw < 760;
@@ -258,14 +259,20 @@ html.mobile #about .stage > div:nth-child(2) > div{flex-direction:column;gap:14p
     const recEl = document.getElementById('rec');
     if (mobile) {
       // phone: record big and centered near the top, everything else flows (see the phone CSS)
-      const D = Math.min(vw * 1.12, vh * 0.56), k = D / 960;
+      // the address bar sliding in and out changes innerHeight, so touch screens only re-fit when the width changes,
+      // and the size comes from the landing section (100svh), which ignores the address bar
+      if (phoneW === vw && matchMedia('(pointer: coarse)').matches) return;
+      phoneW = vw;
+      const sh = document.getElementById('heroStage').clientHeight || vh;
+      const D = Math.min(vw * 1.12, sh * 0.56), k = D / 960;
       recEl.style.setProperty('--rk', k);
       recEl.style.left = (vw / 2 - 480 * k) + 'px';
-      recEl.style.top = (vh * 0.3 - 480 * k) + 'px';
+      recEl.style.top = (sh * 0.3 - 480 * k) + 'px';
       document.getElementById('heroText').style.left = '';
       const nb = document.querySelector('#work .next-light'); if (nb) nb.style.right = '';
       return;
     }
+    phoneW = 0;
     recEl.style.left = recEl.style.top = '';
     for (const w of wraps) {
       const H = +w.dataset.h, s = Math.min(vw / 1440, vh / H);
