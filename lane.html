@@ -805,7 +805,9 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
   var svg = sec.querySelector('.ai-arrow'), line = svg.querySelector('.ai-arrow-line'), head = svg.querySelector('.ai-arrow-head');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function els() {
-    var home = sec.querySelector('.ss-slot[data-src="home"] .phone');
+    // phones stack the screens, so there the arrow starts from the Profile screen (the one right above Lane AI)
+    var from = window.matchMedia && matchMedia('(max-width: 900px)').matches ? 'profile' : 'home';
+    var home = sec.querySelector('.ss-slot[data-src="' + from + '"] .phone');
     return { btn: home && home.querySelector('.scr-ai'), ai: sec.querySelector('.ai-slot .ai-phone') };
   }
   function draw() {
@@ -813,7 +815,6 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
     var S = sec.getBoundingClientRect(), B = e.btn.getBoundingClientRect(), A = e.ai.getBoundingClientRect();
     if (!S.width || !A.height) return;
     // straight down: from just under the AI button to just above the Lane AI screen
-    var H = sec.querySelector('.ss-slot[data-src="home"] .phone').getBoundingClientRect();
     var x = B.left - S.left + B.width / 2, y1 = B.bottom - S.top - 0.5, y2 = A.top - S.top - 4;
     line.setAttribute('d', 'M' + x + ' ' + y1 + ' L' + x + ' ' + y2);
     var L = 9;
