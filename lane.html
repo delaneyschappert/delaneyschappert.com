@@ -169,6 +169,7 @@ header.nav, #lane .cs-back, #lane .cs-tabs{display:none !important}
 .lr-head { text-align: center; margin-bottom: clamp(28px, 3.5cqw, 56px); }
 #lane .lr-head h2.cs-title { text-align: center; }
 .lr-head .cs-body { max-width: 760px; margin: 0 auto; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif !important; color: #8a9099 !important; }
+#lane .lr-sum { max-width: 760px; margin: clamp(40px, 4.5cqw, 72px) auto 0; text-align: center; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif !important; color: #8a9099 !important; }
 .lr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5cqw, 88px); align-items: start; }
 .lr-solo { width: min(100%, 640px); margin: clamp(40px, 4.5cqw, 72px) auto 0; }
 .lr-col { display: grid; gap: clamp(32px, 3.5cqw, 56px); }
@@ -467,6 +468,7 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
               <p class="lr-q"><span>Question 3</span>Biggest challenges managing an athletic schedule?</p>
               <div class="lr-bars"><span class="lr-bl">Keeping track of schedules</span><span class="lr-bt"><span class="lr-bf" style="--w:35%"></span></span><span class="lr-bv">35%</span><span class="lr-bl">Finding time for recovery/nutrition</span><span class="lr-bt"><span class="lr-bf" style="--w:30%"></span></span><span class="lr-bv">30%</span><span class="lr-bl">Staying consistent with workouts</span><span class="lr-bt"><span class="lr-bf" style="--w:20%"></span></span><span class="lr-bv">20%</span><span class="lr-bl">Communicating with coaches/team</span><span class="lr-bt"><span class="lr-bf" style="--w:15%"></span></span><span class="lr-bv">15%</span></div>
         </div></div>
+        <p class="cs-body lr-sum">Together, these questions shaped the direction of Lane. They showed how athletes track their training and wellness today, where managing a busy schedule gets difficult, and which features would help most. The answers set the priorities for the app, so its core features respond to needs athletes described themselves.</p>
       </section>
       <section class="cs-sec plus-close" aria-label="Close-up of the add button">
         <div class="pc-row">
@@ -544,7 +546,7 @@ main a.cs-home, #lane .cs-home { text-align: center !important; width: fit-conte
   var groups = [
     ['.cs-hero .hero-logo', 0], ['.cs-hero .hero-desc', .12],
     ['.cs-hero .hp-team', .2], ['.cs-hero .hp-home', .3], ['.cs-hero .hp-schedule', .4],
-    ['.lane-hero-by', .1], ['.cp-right', 0], ['.cp-left', 0], ['.hifi-title', 0], ['.hifi-grid > .phone, .hifi-grid > .shot', 0, .1], ['.hifi-bars', .3], ['.lowfi-toggle', 0], ['.lr-head', 0], ['.lr-col', 0, .15], ['.pc-art', 0], ['.pc-text', .15], ['.as-phone', 0, .12], ['.ss-intro', 0], ['.comp-block', 0], ['.ss-slot', 0], ['.ss-text', .15], ['.ai-slot', 0], ['.as-arrow', .1]
+    ['.lane-hero-by', .1], ['.cp-right', 0], ['.cp-left', 0], ['.hifi-title', 0], ['.hifi-grid > .phone, .hifi-grid > .shot', 0, .1], ['.hifi-bars', .3], ['.lowfi-toggle', 0], ['.lr-head', 0], ['.lr-col', 0, .15], ['.lr-sum', 0], ['.pc-art', 0], ['.pc-text', .15], ['.as-phone', 0, .12], ['.ss-intro', 0], ['.comp-block', 0], ['.ss-slot', 0], ['.ss-text', .15], ['.ai-slot', 0], ['.as-arrow', .1]
   ];
   var els = [];
   groups.forEach(function (g) {
