@@ -172,6 +172,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 
 /* Museum display: the Dust Puff floating inside its case */
 .st-museum { grid-column: 1 / -1; justify-self: center; width: min(100%, 500px); margin: 0; }
+.st-museum-cap { margin: 10px auto 0; max-width: 380px; text-align: center; font: 300 clamp(14px, 1vw, 16px)/1.5 Inter, system-ui, sans-serif; color: #8a9099; text-wrap: pretty; }
 .st-museum-stage { position: relative; width: 100%; aspect-ratio: 400 / 420; overflow: hidden; }
 .st-museum-stage img { position: absolute; display: block; max-width: none; height: auto; }
 .st-museum .case { left: -47.5%; top: -90.476%; width: 195%; }
@@ -315,7 +316,6 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
         <div class="st-puff-stage" aria-hidden="true">
           <img class="st-fact" src="img/star-fact-box.webp" alt="" width="1192" height="524" loading="lazy">
           <img class="st-puff-img" src="img/star-dust-puff.svg" alt="" width="320" height="280" loading="lazy">
-          <img class="st-hand" src="img/star-hand.svg" alt="" width="214" height="272" loading="lazy">
         </div>
         <figcaption>Tap a Dust Puff to collect it and unlock a Mars fact: “A day on Mars is almost the same length as a day on Earth! One day on Mars lasts about 24 hours and 37 minutes.”</figcaption>
       </figure>
@@ -325,6 +325,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
           <img class="puff" src="img/star-dust-puff-case.svg" alt="" width="320" height="280" loading="lazy">
           <img class="case" src="img/star-case-front.svg" alt="" width="780" height="956" loading="lazy">
         </div>
+        <figcaption class="st-museum-cap">Once collected, the Dust Puff floats in its own display case in the Museum, so kids can come back and revisit its fact anytime.</figcaption>
       </figure>
     </div>
   </section>
@@ -355,7 +356,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
   <section class="st-close" aria-labelledby="st-close-title">
     <div class="st-close-in" data-reveal>
       <h2 id="st-close-title">Splashdown: What I Learned</h2>
-      <p>Designing Star taught me that kids read a screen differently than adults do. Every word has to earn its spot, buttons need to be big enough for small hands, and the art has to carry the story when the text can’t. Turning planet facts into collectibles showed me how a small reward can make learning feel like playing.</p>
+      <p>Designing Star taught me that kids read a screen differently than adults do. Turning planet facts into collectibles showed me how a small reward can make learning feel like playing.</p>
       <p>Keeping one art style across every screen, from the title screen to the Galaxy Market, made the game feel like a real world instead of a set of separate pages. Planning layouts for phones and tablets from the start also made each screen simpler, not just smaller.</p>
       <p>Next, I’d test Star with kids in its age range to see where they get stuck or lose interest, build out collectibles and fact museums for the rest of the planets, and add a simple progress view so parents and teachers can see what each player has discovered.</p>
     </div>

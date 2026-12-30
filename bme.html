@@ -27,6 +27,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 @media (max-width: 600px) { .lane-back { top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; width: 44px; height: 44px; } }
 .bm-hero { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; padding: 96px 24px 48px; }
 .bm-desc { margin: 0; font: 300 clamp(16px, 1.2vw, 19px)/1.6 Inter, system-ui, sans-serif; color: #8a9099; max-width: 560px; }
+.bm-desc .bm-kicker { display: block; margin-bottom: 10px; font: 400 clamp(12px, 0.95vw, 15px)/1.3 Inter, system-ui, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: #8a9099; }
 .bm-desc .bm-name { font: 400 clamp(14px, 1.15vw, 18px)/1 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--accent); }
 .bm-poster { margin: 0; line-height: 0; }
 .bm-poster img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: 0 24px 50px -18px rgba(24, 20, 70, .45), 0 4px 12px rgba(24, 20, 70, .12); }
@@ -129,6 +130,9 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 .bm-opt.bm-opt-rev { grid-template-columns: auto 1fr; }
 .bm-opt img.bm-pause-img { width: clamp(260px, 26vw, 400px); }
 @media (max-width: 760px) { .bm-opt.bm-opt-rev { grid-template-columns: 1fr; } .bm-opt.bm-opt-rev img { order: 2; } }
+.bm-expo { margin: clamp(48px, 5vw, 80px) 0 0; }
+.bm-expo img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 20px 60px rgba(29,24,64,.18); }
+.bm-expo figcaption { margin-top: 12px; text-align: center; font: 300 clamp(14px, 1vw, 16px)/1.5 Inter, system-ui, sans-serif; color: #8a9099; }
 .bm-opt img.bm-rc-img { display: block; width: clamp(240px, 22vw, 330px); height: auto; border-radius: 0; box-shadow: none; transform: rotate(-2deg); filter: drop-shadow(0 6px 18px rgba(29,24,64,.14)); }
 .bm-close { padding: 0 24px; margin: 0 0 clamp(40px, 5vw, 80px); }
 .bm-close-in { max-width: 760px; margin: 0 auto; text-align: center; }
@@ -160,7 +164,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
 <main id="bme">
   <section class="bm-hero" aria-labelledby="bm-title">
     <h1 id="bm-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0">Before My Eyes: UX case study</h1>
-    <p class="bm-desc" data-reveal><span class="bm-name">Before My Eyes</span> is a short, experiential, multi-universe game/installation built around the familiar cultural idea that, at or near death, your life flashes before your eyes.</p>
+    <p class="bm-desc" data-reveal><span class="bm-kicker">Clark Game Studio · 2026–2027</span><span class="bm-name">Before My Eyes</span> is a short, experiential, multi-universe game/installation built around the familiar cultural idea that, at or near death, your life flashes before your eyes.</p>
     <figure class="bm-poster" data-reveal style="--d:.15s"><img src="img/bme-poster.webp" width="1800" height="1391" alt="Before My Eyes poster: the title in white and purple serif letters beside a glowing blue swirling portal on a deep navy background"></figure>
   </section>
   <section class="bm-by-sec" aria-label="Project credits">
@@ -175,7 +179,7 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
       <div class="bm-box">
         <div>
           <h2 id="bm-brief">Before the Flash: The Brief</h2>
-          <p>Before My Eyes is a two-semester game project, running from August 2026 to May 2027, made by a team of seven. Players step through a portal into a series of short universes, each with its own world, art style, and mini-game, from arranging flowers to Dog + Bee Chase to roasting s’mores. The first semester’s build was presented at the Clark Game Expo, and the game is still in progress.</p>
+          <p>Before My Eyes is a two-semester game project, running from August 2026 to May 2027, made by a cross-functional team of seven. Players step through a portal into a series of short universes, each with its own world, art style, and mini-game, from arranging flowers to Dog + Bee Chase to roasting s’mores. The first semester’s build was presented at the Clark Game Expo, and the game is still in progress.</p>
           <p>No two playthroughs last the same amount of time. When a player presses Begin, the game quietly assigns them a lifespan based on the real position of the interstellar comet 3I/ATLAS, using NASA/JPL Horizons data stored in the game and mixed with a bit of randomness. Players never see a timer, and there’s no time limit on any single world, so they can linger wherever they like until their time runs out and the game gently comes to an end. Like the comet’s one-time pass through our solar system, each journey is temporary and can’t be repeated.</p>
           <p>Because every universe looks and plays differently, the interface has to do a lot of quiet work. It’s diegetic, meaning it lives inside the game world instead of floating on top of it, so every button, cursor, and menu has to look like it belongs in its universe. It still needs to feel like one game, and it has to make sense to someone walking up to play for the very first time. Players use an Xbox or PlayStation controller instead of a mouse, so every button is designed to be selected with a controller and read from a distance, not clicked up close.</p>
         </div>
@@ -353,6 +357,10 @@ body { font-family: Inter, system-ui, sans-serif; color: #111827; }
           <p>Below the tear line is an observation slip that our team kept. While watching someone play, we noted whether they felt delight, understood what to do without help, figured out how to leap, needed verbal help, and what confused them most. This turned every playthrough into playtesting data we could use to improve the game.</p>
         </div>
       </div>
+      <figure class="bm-expo">
+        <img src="img/bme-expo.webp" width="1800" height="1350" alt="A player wearing headphones plays Before My Eyes at our booth at the Clark Game Expo, with a Favorite Universe whiteboard and Before My Eyes signs on the table" loading="lazy">
+        <figcaption>Someone playing our game at the Clark Game Expo.</figcaption>
+      </figure>
     </div>
   </section>
   <section class="bm-count" aria-labelledby="bm-tr-title">
